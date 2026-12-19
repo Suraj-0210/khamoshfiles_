@@ -1,0 +1,18 @@
+{
+  "name": "ख़ामोश फ़ाइल्स",
+  "handle": "@khamoshfiles",
+  "tagline": "हर कहानी में एक राज़ छुपा है। हिंदी थ्रिलर कहानियाँ, हर हफ़्ते।",
+  "avatar": "",
+  "channel": "https://www.youtube.com/@khamoshfiles",
+  "instagram": "https://www.instagram.com/khamoshfiles",
+  "videos": [
+    {
+      "title": "पहला एपिसोड — यहाँ टाइटल लिखो",
+      "url": "https://youtube.com/shorts/VIDEO_ID_1"
+    },
+    {
+      "title": "दूसरा एपिसोड — यहाँ टाइटल लिखो",
+      "url": "https://www.youtube.com/watch?v=VIDEO_ID_2"
+    }
+  ]
+}
