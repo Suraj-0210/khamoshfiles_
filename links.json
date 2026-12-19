@@ -1,18 +1,14 @@
 {
   "name": "ख़ामोश फ़ाइल्स",
-  "handle": "@khamoshfiles",
+  "handle": "@khamoshfiles_",
   "tagline": "हर कहानी में एक राज़ छुपा है। हिंदी थ्रिलर कहानियाँ, हर हफ़्ते।",
-  "avatar": "",
-  "channel": "https://www.youtube.com/@khamoshfiles",
+  "avatar": "logo.png",
+  "channel": "https://www.youtube.com/@khamoshfiles_",
   "instagram": "https://www.instagram.com/khamoshfiles",
   "videos": [
     {
-      "title": "पहला एपिसोड — यहाँ टाइटल लिखो",
-      "url": "https://youtube.com/shorts/VIDEO_ID_1"
-    },
-    {
-      "title": "दूसरा एपिसोड — यहाँ टाइटल लिखो",
-      "url": "https://www.youtube.com/watch?v=VIDEO_ID_2"
+      "title": "बिजली गई, ऑक्सीजन बस 40 मिनट… और पापा चिल्लाए: \"ये नर्स मुझे मार रही है!\" | आख़िरी साँस",
+      "url": "https://youtube.com/shorts/w6rVJxypS4s"
     }
   ]
 }

@@ -225,7 +225,9 @@
         if (data.handle) document.getElementById("handle").textContent = data.handle;
         if (data.tagline) document.getElementById("tagline").textContent = data.tagline;
         if (data.avatar) {
-          document.getElementById("avatar").innerHTML = `<img src="${esc(data.avatar)}" alt="${esc(data.name)}">`;
+          const av = document.getElementById("avatar"), fallback = av.innerHTML;
+          av.innerHTML = `<img src="${esc(data.avatar)}" alt="${esc(data.name)}">`;
+          av.querySelector("img").onerror = () => { av.innerHTML = fallback; }; // logo न मिले तो आइकन
         }
 
         const socials = [];
