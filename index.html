@@ -279,6 +279,52 @@
       }
     }
     load();
+
+    // ---- Instagram/Facebook के अंदर वाले browser से सीधा YouTube app खोलो ----
+    const UA = navigator.userAgent || "";
+    const IS_ANDROID = /Android/i.test(UA);
+    const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    function appTarget(href) {
+      let u;
+      try { u = new URL(href, location.href); } catch (e) { return null; }
+      const host = u.hostname.replace(/^www\.|^m\./, "");
+      const rest = u.host + u.pathname + u.search;
+      if (host === "youtube.com" || host === "youtu.be") {
+        return {
+          android: `intent://${rest}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(u.href)};end`,
+          ios: `youtube://${rest}`,
+          web: u.href
+        };
+      }
+      if (host === "instagram.com") {
+        const user = u.pathname.split("/").filter(Boolean)[0];
+        return {
+          android: `intent://${rest}#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=${encodeURIComponent(u.href)};end`,
+          ios: user ? `instagram://user?username=${encodeURIComponent(user)}` : null,
+          web: u.href
+        };
+      }
+      return null;
+    }
+
+    document.addEventListener("click", (ev) => {
+      if (!IS_ANDROID && !IS_IOS) return; // desktop पर normal link
+      const a = ev.target.closest("a[href]");
+      if (!a) return;
+      const t = appTarget(a.getAttribute("href"));
+      if (!t) return;
+      ev.preventDefault();
+      if (IS_ANDROID) { location.href = t.android; return; }
+      if (!t.ios) { location.href = t.web; return; }
+      // iOS: app खोलने की कोशिश, app न हो तो वेब लिंक
+      let left = false;
+      const onHide = () => { left = true; };
+      document.addEventListener("visibilitychange", onHide, { once: true });
+      window.addEventListener("pagehide", onHide, { once: true });
+      location.href = t.ios;
+      setTimeout(() => { if (!left && !document.hidden) location.href = t.web; }, 1500);
+    });
   </script>
 </body>
 </html>
