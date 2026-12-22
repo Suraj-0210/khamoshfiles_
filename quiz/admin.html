@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>क्विज़ एडमिन</title>
+<title>Quiz admin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
 <style>
 :root{--night:#0D1730;--panel:#17244A;--panel2:#26376A;--line:#3A4C86;--glow:#FFC94D;--soft:#C9D2EA;color-scheme:dark}
@@ -31,8 +31,8 @@ form,.box{background:var(--panel);border-radius:8px;padding:18px;display:flex;fl
 'use strict';
 const CFG = window.KF_CONFIG, app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const ERR = { wrong_code: 'पासवर्ड गलत है।', closed: 'क्विज़ पहले से बंद है।' };
-let code = '', d = null, err = '', ask = '', busy = false;
+const ERR = { wrong_code: 'Wrong password.', closed: 'The quiz is already closed.' };
+let code = '', title = '', d = null, err = '', ask = '', busy = false;
 try { code = localStorage.getItem('kf-admin') || ''; } catch (e) {}
 async function act(action = 'view', id = null, value = null) {
   if (busy) return;
@@ -44,26 +44,30 @@ async function act(action = 'view', id = null, value = null) {
     const r = await fetch(CFG.url + '/rest/v1/rpc/quiz_admin', { method: 'POST', headers, body: JSON.stringify({ p_code: code, p_action: action, p_id: id, p_value: value }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.message);
+    if (!title) {
+      const q = await fetch(CFG.url + '/rest/v1/rpc/quiz_state', { method: 'POST', headers, body: '{}' }).then((x) => x.json()).catch(() => null);
+      title = q?.episode?.title_en || '';
+    }
     d = j;
     try { localStorage.setItem('kf-admin', code); } catch (e) {}
   } catch (e) {
-    err = ERR[e.message] || 'कनेक्ट नहीं हुआ। फिर से कोशिश करो।';
+    err = ERR[e.message] || 'Could not connect. Try again.';
     if (e.message === 'wrong_code') { d = null; code = ''; try { localStorage.removeItem('kf-admin'); } catch (x) {} }
   }
   busy = false; draw();
 }
 function draw() {
   if (!d) {
-    app.innerHTML = `<h1>क्विज़ एडमिन</h1><form><label for="code">पासवर्ड</label><input id="code" type="password" autocomplete="current-password"><p class="err" role="alert">${err}</p><button class="glow">खोलो</button></form>`;
+    app.innerHTML = `<h1>Quiz admin</h1><form><label for="code">Password</label><input id="code" type="password" autocomplete="current-password"><p class="err" role="alert">${err}</p><button class="glow">Open</button></form>`;
     return;
   }
-  const parts = Array.from({ length: d.parts }, (_, i) => `<button data-a="parts" data-v="${i + 1}" aria-pressed="${d.parts_out === i + 1}">पार्ट ${i + 1}</button>`).join('');
-  app.innerHTML = `<h1>एपिसोड ${d.episode}: ${esc(d.title)}</h1><p class="err" role="alert">${err}</p>
-    <div class="box"><p>${d.open ? 'क्विज़ खुला है' : 'क्विज़ बंद है। टॉप 5 पक्के हो गए।'}</p><p class="soft">${d.people} लोगों ने ${d.plays} बार खेला</p>
-      ${ask === 'close' ? `<p>पक्का बंद करें? लोग आगे नहीं खेल पाएँगे।</p><div class="line"><button class="danger" data-a="close">हाँ, बंद करो</button><button data-a="cancel">नहीं</button></div>`
-      : `<div class="line">${d.open ? '<button data-a="askclose">क्विज़ बंद करो</button>' : '<button data-a="reopen">फिर से खोलो</button>'}<button data-a="view">ताज़ा करो</button></div>`}</div>
-    <div class="box"><h2>कहाँ तक आ चुका है?</h2><p class="soft">नया पार्ट Instagram पर आते ही यहाँ दबाओ। अभी ${d.ready} सवाल चालू हैं।</p><div class="line">${parts}</div></div>
-    <section><h2>पाँचों सही करने वाले</h2><p class="soft">सिर्फ़ आपको इंस्टाग्राम नाम दिखता है।</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 5 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${(r.ms / 1000).toFixed(1)} सेकंड<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">इसी फ़ोन से ${r.same_phone} नाम</span>` : ''}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'वापस लाओ' : 'हटाओ'}</button></div>`).join('') || '<p style="margin-top:12px">अभी कोई नहीं।</p>'}</section>`;
+  const parts = Array.from({ length: d.parts }, (_, i) => `<button data-a="parts" data-v="${i + 1}" aria-pressed="${d.parts_out === i + 1}">Part ${i + 1}</button>`).join('');
+  app.innerHTML = `<h1>Episode ${d.episode}: ${esc(title || d.title)}</h1><p class="err" role="alert">${err}</p>
+    <div class="box"><p>${d.open ? 'The quiz is open' : 'The quiz is closed. The top 5 are final.'}</p><p class="soft">Players: ${d.people} · Games played: ${d.plays}</p>
+      ${ask === 'close' ? `<p>Close the quiz? Nobody will be able to play after this.</p><div class="line"><button class="danger" data-a="close">Yes, close it</button><button data-a="cancel">Cancel</button></div>`
+      : `<div class="line">${d.open ? '<button data-a="askclose">Close quiz</button>' : '<button data-a="reopen">Reopen quiz</button>'}<button data-a="view">Refresh</button></div>`}</div>
+    <div class="box"><h2>Parts posted so far</h2><p class="soft">Tap the latest part as soon as it is on Instagram. Questions live now: ${d.ready}.</p><div class="line">${parts}</div></div>
+    <section><h2>Players with all 5 correct</h2><p class="soft">Only you can see Instagram names.</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 5 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${(r.ms / 1000).toFixed(1)} sec<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">${r.same_phone} names from this phone</span>` : ''}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'Restore' : 'Remove'}</button></div>`).join('') || '<p style="margin-top:12px">Nobody yet.</p>'}</section>`;
 }
 app.addEventListener('submit', (e) => { e.preventDefault(); code = document.getElementById('code').value.trim(); act(); });
 app.addEventListener('click', (e) => {
