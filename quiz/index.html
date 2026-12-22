@@ -7,7 +7,7 @@
 <meta name="description" content="कहानी के 5 सवालों के सही जवाब दो और अगली कहानी के किरदार बनो।">
 <meta name="theme-color" content="#0D1730">
 <meta property="og:title" content="ख़ामोश फ़ाइल्स क्विज़">
-<meta property="og:description" content="सबसे तेज़ 5 लोग अगली कहानी के किरदार बनेंगे।">
+<meta property="og:description" content="सबसे तेज़ 3 लोग अगली कहानी के किरदार बनेंगे।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
@@ -82,38 +82,38 @@ legend{padding:0;margin:0 0 24px}
 'use strict';
 const COPY = {
   hi: {
-    case: 'केस नंबर', head: 'अगली कहानी में आपका नाम', sub: '5 सवालों के सही जवाब दो। सबसे तेज़ 5 लोग जीतेंगे।',
+    case: 'केस नंबर', head: 'अगली कहानी में आपका नाम', sub: '5 सवालों के सही जवाब दो। सबसे तेज़ 3 लोग जीतेंगे।',
     name: 'आपका नाम', insta: 'इंस्टाग्राम नाम', instaNote: 'इंस्टाग्राम नाम साइट पर किसी को नहीं दिखेगा।',
     consent: 'मेरा नाम कहानी में ले सकते हो, विलेन का भी', start: 'शुरू करो', starting: 'रुको…',
-    chars: 'अगली कहानी के किरदार', charsNow: 'अभी के टॉप 5', here: 'यहाँ आपका नाम?', empty: 'खाली है', lb: 'लीडरबोर्ड देखो',
+    chars: 'अगली कहानी के किरदार', charsNow: 'अभी के टॉप 3', here: 'यहाँ आपका नाम?', empty: 'खाली है', lb: 'लीडरबोर्ड देखो',
     question: 'सवाल', next: 'आगे बढ़ो', send: 'जवाब भेजो', sending: 'भेज रहे हैं…',
     right: (n) => `5 में से ${n} सही`, time: 'आपका समय',
-    all5: (r) => r <= 5 ? `आप अभी ${r} नंबर पर हो! कोई आपसे तेज़ न हो जाए, इसलिए देखते रहना।` : `आप अभी ${r} नंबर पर हो। टॉप 5 में आने के लिए और तेज़ खेलो।`,
+    all5: (r) => r <= 3 ? `आप अभी ${r} नंबर पर हो! कोई आपसे तेज़ न हो जाए, इसलिए देखते रहना।` : `आप अभी ${r} नंबर पर हो। टॉप 3 में आने के लिए और तेज़ खेलो।`,
     not5: 'जीतने के लिए पाँचों जवाब सही चाहिए। वीडियो फिर से देखो और दोबारा खेलो।',
     fast: 'यह समय बहुत कम है, इसलिए गिना नहीं गया। दोबारा खेलो।',
     again: 'दोबारा खेलो', video: 'वीडियो देखो', againNote: 'हर बार सवाल बदलेंगे। आपका सबसे अच्छा समय गिना जाएगा।',
-    board: 'लीडरबोर्ड', ep: 'एपिसोड', all: 'अब तक', epNote: 'टॉप 5 अगली कहानी के किरदार बनेंगे।', epDone: 'क्विज़ बंद हो गया। ये अगली कहानी के किरदार हैं।',
-    you: 'आप', none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 5 में आया।',
-    allNone: 'पहले विनर्स इस एपिसोड के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 5 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
+    board: 'लीडरबोर्ड', ep: 'एपिसोड', all: 'अब तक', epNote: 'टॉप 3 अगली कहानी के किरदार बनेंगे।', epDone: 'क्विज़ बंद हो गया। ये अगली कहानी के किरदार हैं।',
+    you: 'आप', none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 3 में आया।',
+    allNone: 'पहले विनर्स इस एपिसोड के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 3 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
     play: 'क्विज़ खेलो', home: 'वापस जाओ', closed: 'क्विज़ अभी बंद है', closedNote: 'अगले एपिसोड के साथ नया क्विज़ आएगा। तब तक वीडियो देखो।',
     loading: 'खुल रहा है…', retry: 'फिर से कोशिश करो', offline: 'इंटरनेट नहीं चल रहा। फिर से कोशिश करो।',
     e: { bad_name: 'अपना नाम लिखो (2 से 24 अक्षर)।', bad_insta: 'सही इंस्टाग्राम नाम लिखो, जैसे @khamoshfiles_', no_consent: 'खेलने के लिए ऊपर वाले डिब्बे पर टिक करो।',
       slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'बहुत देर हो गई। दोबारा शुरू करो।' }
   },
   en: {
-    case: 'Case No.', head: 'Your name in the next story', sub: 'Answer 5 questions correctly. The 5 fastest people win.',
+    case: 'Case No.', head: 'Your name in the next story', sub: 'Answer 5 questions correctly. The 3 fastest people win.',
     name: 'Your name', insta: 'Instagram name', instaNote: 'Your Instagram name is not shown on the site.',
     consent: 'You can use my name in the story, even for the villain', start: 'Start', starting: 'Wait…',
     chars: 'Next story’s characters', charsNow: 'Top 5 right now', here: 'Your name here?', empty: 'Empty', lb: 'See leaderboard',
     question: 'Question', next: 'Next', send: 'Send answers', sending: 'Sending…',
     right: (n) => `${n} out of 5 correct`, time: 'Your time',
-    all5: (r) => r <= 5 ? `You are number ${r} right now! Keep checking in case someone beats you.` : `You are number ${r} right now. Play faster to reach the top 5.`,
+    all5: (r) => r <= 3 ? `You are number ${r} right now! Keep checking in case someone beats you.` : `You are number ${r} right now. Play faster to reach the top 3.`,
     not5: 'You need all 5 correct to win. Watch the video again and replay.',
     fast: 'That time is too short to count. Play again.',
     again: 'Play again', video: 'Watch the video', againNote: 'The questions change each time. Your best time counts.',
-    board: 'Leaderboard', ep: 'Episode', all: 'All time', epNote: 'The top 5 become characters in the next story.', epDone: 'The quiz has closed. These are the next story’s characters.',
-    you: 'You', none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 5.',
-    allNone: 'The first winners appear here after this episode.', badge: 'Detective', badgeNote: 'Reach the top 5 three times to become a Detective.', times: (n) => `${n}×`,
+    board: 'Leaderboard', ep: 'Episode', all: 'All time', epNote: 'The top 3 become characters in the next story.', epDone: 'The quiz has closed. These are the next story’s characters.',
+    you: 'You', none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 3.',
+    allNone: 'The first winners appear here after this episode.', badge: 'Detective', badgeNote: 'Reach the top 3 three times to become a Detective.', times: (n) => `${n}×`,
     play: 'Play the quiz', home: 'Go back', closed: 'The quiz is closed right now', closedNote: 'A new quiz comes with the next episode. Watch the videos until then.',
     loading: 'Opening…', retry: 'Try again', offline: 'No internet connection. Try again.',
     e: { bad_name: 'Enter your name (2 to 24 letters).', bad_insta: 'Enter a valid Instagram name, like @khamoshfiles_', no_consent: 'Tick the box above to play.',
@@ -163,8 +163,8 @@ const VIEWS = {
   loading: () => top_() + `<p role="status">${L().loading}</p>`,
   error: () => top_() + `<h1 tabindex="-1">${L().offline}</h1><button class="btn glow" data-do="load">${L().retry}</button>`,
   home() {
-    const t = L(), st = S.state, ep = st.episode, top = st.top.slice(0, 5);
-    const slots = [0, 1, 2, 3, 4].map((i) => `<div class="row ${top[i] ? 'lit' : ''}"><span class="n">${i + 1}</span><span class="who" ${top[i] ? '' : `style="color:var(${i === top.length ? '--glow' : '--soft'})"`}>${top[i] ? esc(top[i].name) : i === top.length && st.open ? t.here : t.empty}</span></div>`).join('');
+    const t = L(), st = S.state, ep = st.episode, top = st.top.slice(0, 3);
+    const slots = [0, 1, 2].map((i) => `<div class="row ${top[i] ? 'lit' : ''}"><span class="n">${i + 1}</span><span class="who" ${top[i] ? '' : `style="color:var(${i === top.length ? '--glow' : '--soft'})"`}>${top[i] ? esc(top[i].name) : i === top.length && st.open ? t.here : t.empty}</span></div>`).join('');
     const body = st.open ? `<form data-form novalidate>
         <h1 tabindex="-1">${t.head}</h1><p>${t.sub}</p>
         <label class="field">${t.name}<input name="name" autocomplete="given-name" maxlength="24" value="${esc(S.form.name)}"></label>
@@ -192,8 +192,8 @@ const VIEWS = {
   board() {
     const t = L(), st = S.state, ep = S.tab === 'ep';
     const row = (r) => `<div class="row"><span class="n">${r.rank}</span><span class="who">${esc(r.name)}${st.me?.rank === r.rank ? ` (${t.you})` : ''}</span><span class="t">${clock(r.ms, true)}</span></div>`;
-    const rest = st.top.slice(5);
-    const one = `<p>${st.open ? t.epNote : t.epDone}</p>` + (st.top.length ? `<div class="win">${st.top.slice(0, 5).map(row).join('')}</div>` : `<p class="note">${t.none}</p>`) +
+    const rest = st.top.slice(3);
+    const one = `<p>${st.open ? t.epNote : t.epDone}</p>` + (st.top.length ? `<div class="win">${st.top.slice(0, 3).map(row).join('')}</div>` : `<p class="note">${t.none}</p>`) +
       (rest.length ? `<div class="rows" style="padding:0 16px">${rest.map(row).join('')}</div>` : '') + (st.me && st.me.rank > 10 ? `<div class="me">${row(st.me)}</div>` : '');
     const all = `<p>${t.allNote}</p>` + (st.all_time.length ? `<div class="rows">${st.all_time.map((r, i) => `<div class="row"><span class="n">${i + 1}</span><span class="who"><b>${esc(r.name)}</b>${r.wins >= 3 ? `<span class="badge">${t.badge}</span>` : ''}</span><span class="t" style="color:var(--glow)">${t.times(r.wins)}</span></div>`).join('')}</div>` : `<p class="note">${t.allNone}</p>`) + `<p class="note">${t.badgeNote}</p>`;
     return top_() + `<h1 tabindex="-1">${t.board}</h1><div class="seg wide" role="group"><button type="button" data-do="tab" data-v="ep" aria-pressed="${ep}">${t.ep} ${st.episode.id}</button><button type="button" data-do="tab" data-v="all" aria-pressed="${!ep}">${t.all}</button></div>
