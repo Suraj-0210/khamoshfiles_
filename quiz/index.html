@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ख़ामोश फ़ाइल्स क्विज़</title>
+<meta name="description" content="कहानी के 5 सवालों के सही जवाब दो और अगली कहानी के किरदार बनो।">
+<meta name="theme-color" content="#0D1730">
+<meta property="og:title" content="ख़ामोश फ़ाइल्स क्विज़">
+<meta property="og:description" content="सबसे तेज़ 5 लोग अगली कहानी के किरदार बनेंगे।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{--night:#0D1730;--deep:#0A1226;--panel:#17244A;--panel2:#26376A;--line:#3A4C86;--glow:#FFC94D;--soft:#C9D2EA;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#fff;font:400 21px/1.45 Mukta,"Noto Sans Devanagari",sans-serif}
+#app{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:20px 16px 28px;display:flex;flex-direction:column;gap:26px}
+h1,h2,p{margin:0}
+h1,h2,.brand{font-family:"Rozha One",Mukta,serif;font-weight:400;text-wrap:balance}
+h1{font-size:40px;line-height:1.3}
+h2{font-size:29px;line-height:1.3}
+h1:focus{outline:none}
+.brand{font-size:25px;line-height:1.3;color:#fff;text-decoration:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button,input{font:inherit;color:inherit}
+input{color-scheme:light}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.seg{display:flex;background:var(--panel2);border-radius:8px;padding:3px;flex:none}
+.seg button{border:0;border-radius:6px;background:none;color:#fff;font-weight:700;font-size:17px;min-height:44px;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--glow);color:var(--night)}
+.seg.wide button{flex:1;font-size:20px;min-height:54px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:14px;font-weight:700;font-size:26px;line-height:1.4;text-align:center;text-decoration:none;background:#fff;color:var(--night)}
+.btn.glow{background:var(--glow)}
+.btn.line{background:none;border:2px solid var(--glow);color:var(--glow);font-size:22px;padding:12px}
+.btn:disabled{background:var(--panel2);color:var(--soft);cursor:default}
+.stack{display:flex;flex-direction:column;gap:14px}
+.bottom{margin-top:auto}
+.note{font-size:19px;line-height:1.5;color:var(--soft)}
+.tab{display:inline-block;background:var(--panel2);font-weight:700;font-size:18px;line-height:1.4;padding:8px 18px 6px;border-radius:8px 8px 0 0}
+.file{background:var(--panel);border-radius:0 8px 8px 8px;overflow:hidden}
+.file svg{display:block;width:100%;height:auto}
+.file form,.file .in{padding:24px 20px;display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:19px;font-weight:600}
+.field input{height:58px;border:0;border-radius:8px;background:#fff;color:var(--night);font-weight:600;font-size:21px;padding:0 14px;width:100%}
+.field input::placeholder{color:#5B6684}
+.check{display:flex;gap:14px;font-size:18px;padding:6px 0;cursor:pointer}
+.check input{width:28px;height:28px;margin:0;flex:none;accent-color:var(--glow)}
+.err{color:#FFB3A8;font-size:18px;font-weight:600}
+.err:empty{display:none}
+.row{display:flex;align-items:center;gap:14px;min-height:58px}
+.row>.n{width:30px;font-weight:700;flex:none}
+.row>.who{flex:1;min-width:0;overflow-wrap:anywhere}
+.row>.t{font-variant-numeric:tabular-nums;font-weight:700;flex:none}
+.rows .row{border-bottom:1px solid var(--line)}
+.rows .row:last-child{border-bottom:0}
+.slot .n{width:38px;height:46px;background:var(--panel2);display:flex;align-items:center;justify-content:center}
+.slot .row{padding:10px 0}
+.slot .lit .n{background:var(--glow);color:var(--night)}
+.win{background:var(--glow);color:var(--night);border-radius:8px;padding:6px 16px;font-weight:700}
+.me{border:2px solid var(--glow);border-radius:8px;padding:0 14px;font-weight:700}
+.badge{display:inline-block;background:var(--glow);color:var(--night);border-radius:4px;padding:1px 10px;font-size:17px;line-height:1.5;font-weight:700;margin-left:8px}
+.count{font-size:20px;font-weight:700}
+.clock{font-size:30px;line-height:1.2;font-weight:700;color:var(--glow);font-variant-numeric:tabular-nums}
+.q{font-size:36px;line-height:1.35}
+.opt{display:flex;align-items:center;gap:16px;min-height:72px;background:var(--panel2);border-radius:8px;padding:10px 18px;font-size:24px;line-height:1.3;font-weight:700;cursor:pointer}
+.opt input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--night)}
+.opt:has(:checked){background:var(--glow);color:var(--night)}
+.opt:focus-within{outline:3px solid #fff;outline-offset:3px}
+.score{background:var(--glow);color:var(--night);border-radius:8px;padding:26px 20px;display:flex;flex-direction:column;gap:6px}
+.score .big{font-size:84px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 24px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+const COPY = {
+  hi: {
+    case: 'केस नंबर', head: 'अगली कहानी में आपका नाम', sub: '5 सवालों के सही जवाब दो। सबसे तेज़ 5 लोग जीतेंगे।',
+    name: 'आपका नाम', insta: 'इंस्टाग्राम नाम', instaNote: 'इंस्टाग्राम नाम साइट पर किसी को नहीं दिखेगा।',
+    consent: 'मेरा नाम कहानी में ले सकते हो, विलेन का भी', start: 'शुरू करो', starting: 'रुको…',
+    chars: 'अगली कहानी के किरदार', charsNow: 'अभी के टॉप 5', here: 'यहाँ आपका नाम?', empty: 'खाली है', lb: 'लीडरबोर्ड देखो',
+    question: 'सवाल', next: 'आगे बढ़ो', send: 'जवाब भेजो', sending: 'भेज रहे हैं…',
+    right: (n) => `5 में से ${n} सही`, time: 'आपका समय',
+    all5: (r) => r <= 5 ? `आप अभी ${r} नंबर पर हो! कोई आपसे तेज़ न हो जाए, इसलिए देखते रहना।` : `आप अभी ${r} नंबर पर हो। टॉप 5 में आने के लिए और तेज़ खेलो।`,
+    not5: 'जीतने के लिए पाँचों जवाब सही चाहिए। वीडियो फिर से देखो और दोबारा खेलो।',
+    fast: 'यह समय बहुत कम है, इसलिए गिना नहीं गया। दोबारा खेलो।',
+    again: 'दोबारा खेलो', video: 'वीडियो देखो', againNote: 'हर बार सवाल बदलेंगे। आपका सबसे अच्छा समय गिना जाएगा।',
+    board: 'लीडरबोर्ड', ep: 'एपिसोड', all: 'अब तक', epNote: 'टॉप 5 अगली कहानी के किरदार बनेंगे।', epDone: 'क्विज़ बंद हो गया। ये अगली कहानी के किरदार हैं।',
+    you: 'आप', none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 5 में आया।',
+    allNone: 'पहले विनर्स इस एपिसोड के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 5 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
+    play: 'क्विज़ खेलो', home: 'वापस जाओ', closed: 'क्विज़ अभी बंद है', closedNote: 'अगले एपिसोड के साथ नया क्विज़ आएगा। तब तक वीडियो देखो।',
+    loading: 'खुल रहा है…', retry: 'फिर से कोशिश करो', offline: 'इंटरनेट नहीं चल रहा। फिर से कोशिश करो।',
+    e: { bad_name: 'अपना नाम लिखो (2 से 24 अक्षर)।', bad_insta: 'सही इंस्टाग्राम नाम लिखो, जैसे @khamoshfiles_', no_consent: 'खेलने के लिए ऊपर वाले डिब्बे पर टिक करो।',
+      slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'बहुत देर हो गई। दोबारा शुरू करो।' }
+  },
+  en: {
+    case: 'Case No.', head: 'Your name in the next story', sub: 'Answer 5 questions correctly. The 5 fastest people win.',
+    name: 'Your name', insta: 'Instagram name', instaNote: 'Your Instagram name is not shown on the site.',
+    consent: 'You can use my name in the story, even for the villain', start: 'Start', starting: 'Wait…',
+    chars: 'Next story’s characters', charsNow: 'Top 5 right now', here: 'Your name here?', empty: 'Empty', lb: 'See leaderboard',
+    question: 'Question', next: 'Next', send: 'Send answers', sending: 'Sending…',
+    right: (n) => `${n} out of 5 correct`, time: 'Your time',
+    all5: (r) => r <= 5 ? `You are number ${r} right now! Keep checking in case someone beats you.` : `You are number ${r} right now. Play faster to reach the top 5.`,
+    not5: 'You need all 5 correct to win. Watch the video again and replay.',
+    fast: 'That time is too short to count. Play again.',
+    again: 'Play again', video: 'Watch the video', againNote: 'The questions change each time. Your best time counts.',
+    board: 'Leaderboard', ep: 'Episode', all: 'All time', epNote: 'The top 5 become characters in the next story.', epDone: 'The quiz has closed. These are the next story’s characters.',
+    you: 'You', none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 5.',
+    allNone: 'The first winners appear here after this episode.', badge: 'Detective', badgeNote: 'Reach the top 5 three times to become a Detective.', times: (n) => `${n}×`,
+    play: 'Play the quiz', home: 'Go back', closed: 'The quiz is closed right now', closedNote: 'A new quiz comes with the next episode. Watch the videos until then.',
+    loading: 'Opening…', retry: 'Try again', offline: 'No internet connection. Try again.',
+    e: { bad_name: 'Enter your name (2 to 24 letters).', bad_insta: 'Enter a valid Instagram name, like @khamoshfiles_', no_consent: 'Tick the box above to play.',
+      slow_down: 'Wait a minute, then play again.', closed: 'The quiz has closed.', too_late: 'That took too long. Start again.' }
+  }
+};
+const store = {
+  get(k) { try { return localStorage.getItem('kf-' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('kf-' + k, v); } catch (e) {} }
+};
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() :
+  '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+let device = store.get('device');
+if (!device) { device = uuid(); store.set('device', device); }
+
+const CFG = window.KF_CONFIG || {};
+async function call(fn, args) {
+  if (window.KF_MOCK) return window.KF_MOCK(fn, args);
+  const headers = { 'Content-Type': 'application/json', apikey: CFG.key };
+  if (CFG.key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + CFG.key;
+  let res;
+  try { res = await fetch(CFG.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers, body: JSON.stringify(args) }); }
+  catch (e) { throw new Error('offline'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'offline');
+  return data;
+}
+
+const S = { lang: store.get('lang') === 'en' ? 'en' : 'hi', view: 'loading', state: null, tab: 'ep', busy: false, err: '',
+  form: { name: store.get('name') || '', insta: store.get('insta') || '', consent: false }, quiz: null, result: null };
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const clock = (ms, tenth) => {
+  const d = Math.floor(ms / 100), s = Math.floor(d / 10);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + (tenth ? '.' + d % 10 : '');
+};
+const L = () => COPY[S.lang];
+const msg = (e) => L().e[e] || L().offline;
+const langs = () => `<div class="seg" role="group" aria-label="भाषा / Language">
+  <button type="button" lang="hi" data-do="lang" data-v="hi" aria-pressed="${S.lang === 'hi'}">हिंदी</button>
+  <button type="button" lang="en" data-do="lang" data-v="en" aria-pressed="${S.lang === 'en'}">English</button></div>`;
+const top_ = () => `<div class="bar"><a class="brand" lang="hi" href="../">ख़ामोश फ़ाइल्स</a>${langs()}</div>`;
+const ART = `<svg aria-hidden="true" viewBox="0 0 358 176"><rect width="358" height="176" fill="#26376A"/><g fill="#0F1A38"><rect x="24" y="40" width="62" height="92"/><rect x="272" y="40" width="62" height="92"/></g><path d="M55 40V132M24 86H86M303 40V132M272 86H334" stroke="#26376A" stroke-width="4"/><rect x="112" y="18" width="134" height="158" fill="#0A1226"/><rect x="120" y="26" width="118" height="150" fill="#FFC94D"/><path d="M179 26V176M120 88H238" stroke="#0A1226" stroke-width="6"/><path d="M143 176C143 138 158 125 169 121C161 114 157 104 159 93C161 80 169 73 179 73C191 73 199 81 199 95C199 105 195 114 188 121C200 126 215 138 215 176Z" fill="#0A1226"/></svg>`;
+const videoBtn = () => `<a class="btn" href="${esc(CFG.video || 'https://www.instagram.com/khamoshfiles_/')}" target="_blank" rel="noopener">${L().video}</a>`;
+
+const VIEWS = {
+  loading: () => top_() + `<p role="status">${L().loading}</p>`,
+  error: () => top_() + `<h1 tabindex="-1">${L().offline}</h1><button class="btn glow" data-do="load">${L().retry}</button>`,
+  home() {
+    const t = L(), st = S.state, ep = st.episode, top = st.top.slice(0, 5);
+    const slots = [0, 1, 2, 3, 4].map((i) => `<div class="row ${top[i] ? 'lit' : ''}"><span class="n">${i + 1}</span><span class="who" ${top[i] ? '' : `style="color:var(${i === top.length ? '--glow' : '--soft'})"`}>${top[i] ? esc(top[i].name) : i === top.length && st.open ? t.here : t.empty}</span></div>`).join('');
+    const body = st.open ? `<form data-form novalidate>
+        <h1 tabindex="-1">${t.head}</h1><p>${t.sub}</p>
+        <label class="field">${t.name}<input name="name" autocomplete="given-name" maxlength="24" value="${esc(S.form.name)}"></label>
+        <div class="stack" style="gap:6px"><label class="field">${t.insta}<input name="insta" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@" maxlength="80" value="${esc(S.form.insta)}" aria-describedby="in"></label><p class="note" id="in" style="font-size:17px">${t.instaNote}</p></div>
+        <label class="check"><input type="checkbox" name="consent" ${S.form.consent ? 'checked' : ''}><span>${t.consent}</span></label>
+        <p class="err" role="alert">${S.err ? msg(S.err) : ''}</p>
+        <button class="btn glow" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.start}</button></form>`
+      : `<div class="in"><h1 tabindex="-1">${t.closed}</h1><p>${t.closedNote}</p>${videoBtn()}</div>`;
+    return top_() + `<div>${ep ? `<div class="tab">${t.case} ${ep.id}: ${esc(S.lang === 'en' ? ep.title_en : ep.title_hi)}</div>` : ''}<div class="file">${ART}${body}</div></div>` +
+      (ep ? `<section><h2>${t.chars}</h2>${st.open && top.length ? `<p class="note">${t.charsNow}</p>` : ''}<div class="rows slot">${slots}</div></section><button class="btn line" data-do="board">${t.lb}</button>` : '');
+  },
+  quiz() {
+    const t = L(), z = S.quiz, q = z.questions[z.i], last = z.i === 4;
+    return `<div class="bar"><span class="count">${t.question} ${z.i + 1}/5</span>${langs()}<span class="clock" id="clock" aria-hidden="true">${clock(z.sent ?? performance.now() - z.t0)}</span></div>
+      <fieldset ${S.busy ? 'disabled' : ''}><legend><h1 class="q" tabindex="-1">${esc(S.lang === 'en' ? q.q_en : q.q_hi)}</h1></legend><div class="stack">${q.opts.map((o) =>
+        `<label class="opt"><input type="radio" name="opt" value="${o.n}" ${z.answers[z.i] === o.n ? 'checked' : ''}><span>${esc(S.lang === 'en' ? o.en : o.hi)}</span></label>`).join('')}</div></fieldset>
+      <div class="stack bottom"><p class="err" role="alert">${S.err ? msg(S.err) : ''}</p><button class="btn" id="next" data-do="next" ${z.answers[z.i] && !S.busy ? '' : 'disabled'}>${S.busy ? t.sending : last ? t.send : t.next}</button></div>`;
+  },
+  result() {
+    const t = L(), r = S.result;
+    return top_() + `<div class="score"><h1 tabindex="-1">${t.right(r.score)}</h1><div class="big">${clock(r.ms)}</div><div style="font-weight:600">${t.time}</div></div>
+      <p style="font-size:23px">${r.score < 5 ? t.not5 : r.rank ? t.all5(r.rank) : t.fast}</p><p class="note">${t.againNote}</p>
+      <div class="stack bottom"><p class="err" role="alert">${S.err ? msg(S.err) : ''}</p><button class="btn line" data-do="board">${t.lb}</button><button class="btn glow" data-do="again" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.again}</button>${videoBtn()}</div>`;
+  },
+  board() {
+    const t = L(), st = S.state, ep = S.tab === 'ep';
+    const row = (r) => `<div class="row"><span class="n">${r.rank}</span><span class="who">${esc(r.name)}${st.me?.rank === r.rank ? ` (${t.you})` : ''}</span><span class="t">${clock(r.ms, true)}</span></div>`;
+    const rest = st.top.slice(5);
+    const one = `<p>${st.open ? t.epNote : t.epDone}</p>` + (st.top.length ? `<div class="win">${st.top.slice(0, 5).map(row).join('')}</div>` : `<p class="note">${t.none}</p>`) +
+      (rest.length ? `<div class="rows" style="padding:0 16px">${rest.map(row).join('')}</div>` : '') + (st.me && st.me.rank > 10 ? `<div class="me">${row(st.me)}</div>` : '');
+    const all = `<p>${t.allNote}</p>` + (st.all_time.length ? `<div class="rows">${st.all_time.map((r, i) => `<div class="row"><span class="n">${i + 1}</span><span class="who"><b>${esc(r.name)}</b>${r.wins >= 3 ? `<span class="badge">${t.badge}</span>` : ''}</span><span class="t" style="color:var(--glow)">${t.times(r.wins)}</span></div>`).join('')}</div>` : `<p class="note">${t.allNone}</p>`) + `<p class="note">${t.badgeNote}</p>`;
+    return top_() + `<h1 tabindex="-1">${t.board}</h1><div class="seg wide" role="group"><button type="button" data-do="tab" data-v="ep" aria-pressed="${ep}">${t.ep} ${st.episode.id}</button><button type="button" data-do="tab" data-v="all" aria-pressed="${!ep}">${t.all}</button></div>
+      <section class="stack" style="gap:18px">${ep ? one : all}</section><button class="btn bottom" data-do="home">${st.open ? t.play : t.home}</button>`;
+  }
+};
+function draw(focus) {
+  document.documentElement.lang = S.lang;
+  app.innerHTML = VIEWS[S.view]();
+  if (focus) { scrollTo(0, 0); app.querySelector('h1')?.focus({ preventScroll: true }); }
+}
+const go = (view) => { S.view = view; S.err = ''; draw(true); };
+
+async function refresh() { S.state = await call('quiz_state', { p_device: device }); }
+async function load(view = 'home') {
+  if (!window.KF_MOCK && !(CFG.url && CFG.key)) { S.state = { episode: null, open: false, top: [], me: null, all_time: [] }; return go('home'); }
+  if (!S.state) go('loading');
+  try { await refresh(); go(view); } catch (e) { S.state ? go(view) : go('error'); }
+}
+async function start() {
+  if (S.busy) return;
+  const f = S.form, bad = f.name.trim().length < 2 ? 'bad_name' : !f.insta.trim().replace(/^@+/, '') ? 'bad_insta' : !f.consent ? 'no_consent' : '';
+  if (bad) { S.err = bad; return draw(); }
+  S.busy = true; S.err = ''; draw();
+  try {
+    const r = await call('quiz_start', { p_name: f.name, p_insta: f.insta, p_consent: true, p_device: device });
+    store.set('name', f.name.trim()); store.set('insta', f.insta.trim());
+    S.quiz = { ...r, i: 0, answers: [], t0: performance.now() }; S.busy = false; go('quiz');
+  } catch (e) { S.busy = false; S.err = e.message; draw(); }
+}
+async function next() {
+  const z = S.quiz;
+  if (S.busy || !z.answers[z.i]) return;
+  if (z.i < 4) { z.i++; return draw(true); }
+  S.busy = true; S.err = ''; z.sent ??= performance.now() - z.t0; draw();
+  const args = { p_attempt: z.attempt, p_device: device, p_answers: z.answers };
+  for (let k = 0; ; k++) {
+    try { S.result = await call('quiz_submit', args); break; }
+    catch (e) {
+      if (e.message === 'offline' && k < 3) { await new Promise((r) => setTimeout(r, 700 * (k + 1))); continue; }
+      S.busy = false;
+      if (e.message !== 'offline') { await refresh().catch(() => {}); S.view = 'home'; }
+      S.err = e.message; return draw(true);
+    }
+  }
+  S.busy = false; go('result'); refresh().catch(() => {});
+}
+setInterval(() => { const c = document.getElementById('clock'); if (c && S.quiz && S.quiz.sent == null) c.textContent = clock(performance.now() - S.quiz.t0); }, 200);
+
+app.addEventListener('input', (e) => {
+  const n = e.target.name;
+  if (n === 'consent') S.form.consent = e.target.checked;
+  else if (n === 'name' || n === 'insta') S.form[n] = e.target.value;
+  else if (n === 'opt') { S.quiz.answers[S.quiz.i] = +e.target.value; document.getElementById('next').disabled = false; }
+});
+app.addEventListener('submit', (e) => { e.preventDefault(); start(); });
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]');
+  if (!b) return;
+  const { do: act, v } = b.dataset;
+  if (act === 'lang') { S.lang = v; store.set('lang', v); draw(); app.querySelector(`[data-do=lang][data-v=${v}]`).focus(); }
+  if (act === 'tab') { S.tab = v; draw(); app.querySelector(`[data-do=tab][data-v=${v}]`).focus(); }
+  if (act === 'board') { S.tab = 'ep'; load('board'); }
+  if (act === 'home') load('home');
+  if (act === 'load') load();
+  if (act === 'again') { S.form.consent = true; start(); }
+  if (act === 'next') next();
+});
+// Instagram के अंदर वाले browser से सीधा ऐप खोलो (Android)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[target=_blank]');
+  if (!a || !/Android/i.test(navigator.userAgent)) return;
+  const u = new URL(a.href), pkg = /instagram\.com$/.test(u.hostname) ? 'com.instagram.android' : /(youtube\.com|youtu\.be)$/.test(u.hostname) ? 'com.google.android.youtube' : '';
+  if (!pkg) return;
+  e.preventDefault();
+  location.href = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(u.href)};end`;
+});
+load();
+</script>
+</body>
+</html>

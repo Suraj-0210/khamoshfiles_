@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>क्विज़ एडमिन</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{--night:#0D1730;--panel:#17244A;--panel2:#26376A;--line:#3A4C86;--glow:#FFC94D;--soft:#C9D2EA;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:#fff;font:400 18px/1.45 Mukta,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:22px}
+h1,h2,p{margin:0}h1,h2{font-family:"Rozha One",Mukta,serif;font-weight:400;line-height:1.3}h1{font-size:32px}h2{font-size:25px}
+button,input{font:inherit}button{border:0;border-radius:8px;min-height:46px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--panel2);color:#fff}
+button.glow{background:var(--glow);color:var(--night)}button.danger{background:#fff;color:#A01717}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{height:54px;border:0;border-radius:8px;padding:0 14px;width:100%;background:#fff;color:var(--night)}
+form,.box{background:var(--panel);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soft{color:var(--soft)}.err{color:#FFB3A8;font-weight:600}.err:empty{display:none}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{width:28px;font-weight:700}.row .who{flex:1;min-width:0;overflow-wrap:anywhere}.row a{color:var(--glow);display:inline-block;padding:4px 0}
+.row.win .n{color:var(--glow)}.row.off .who b{text-decoration:line-through}
+[aria-pressed=true]{background:var(--glow);color:var(--night)}
+</style>
+</head>
+<body><main id="app"></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+const CFG = window.KF_CONFIG, app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const ERR = { wrong_code: 'पासवर्ड गलत है।', closed: 'क्विज़ पहले से बंद है।' };
+let code = '', d = null, err = '', ask = '', busy = false;
+try { code = localStorage.getItem('kf-admin') || ''; } catch (e) {}
+async function act(action = 'view', id = null, value = null) {
+  if (busy) return;
+  busy = true; err = ''; ask = '';
+  app.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+  try {
+    const headers = { 'Content-Type': 'application/json', apikey: CFG.key };
+    if (CFG.key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + CFG.key;
+    const r = await fetch(CFG.url + '/rest/v1/rpc/quiz_admin', { method: 'POST', headers, body: JSON.stringify({ p_code: code, p_action: action, p_id: id, p_value: value }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.message);
+    d = j;
+    try { localStorage.setItem('kf-admin', code); } catch (e) {}
+  } catch (e) {
+    err = ERR[e.message] || 'कनेक्ट नहीं हुआ। फिर से कोशिश करो।';
+    if (e.message === 'wrong_code') { d = null; code = ''; try { localStorage.removeItem('kf-admin'); } catch (x) {} }
+  }
+  busy = false; draw();
+}
+function draw() {
+  if (!d) {
+    app.innerHTML = `<h1>क्विज़ एडमिन</h1><form><label for="code">पासवर्ड</label><input id="code" type="password" autocomplete="current-password"><p class="err" role="alert">${err}</p><button class="glow">खोलो</button></form>`;
+    return;
+  }
+  const parts = Array.from({ length: d.parts }, (_, i) => `<button data-a="parts" data-v="${i + 1}" aria-pressed="${d.parts_out === i + 1}">पार्ट ${i + 1}</button>`).join('');
+  app.innerHTML = `<h1>एपिसोड ${d.episode}: ${esc(d.title)}</h1><p class="err" role="alert">${err}</p>
+    <div class="box"><p>${d.open ? 'क्विज़ खुला है' : 'क्विज़ बंद है। टॉप 5 पक्के हो गए।'}</p><p class="soft">${d.people} लोगों ने ${d.plays} बार खेला</p>
+      ${ask === 'close' ? `<p>पक्का बंद करें? लोग आगे नहीं खेल पाएँगे।</p><div class="line"><button class="danger" data-a="close">हाँ, बंद करो</button><button data-a="cancel">नहीं</button></div>`
+      : `<div class="line">${d.open ? '<button data-a="askclose">क्विज़ बंद करो</button>' : '<button data-a="reopen">फिर से खोलो</button>'}<button data-a="view">ताज़ा करो</button></div>`}</div>
+    <div class="box"><h2>कहाँ तक आ चुका है?</h2><p class="soft">नया पार्ट Instagram पर आते ही यहाँ दबाओ। अभी ${d.ready} सवाल चालू हैं।</p><div class="line">${parts}</div></div>
+    <section><h2>पाँचों सही करने वाले</h2><p class="soft">सिर्फ़ आपको इंस्टाग्राम नाम दिखता है।</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 5 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${(r.ms / 1000).toFixed(1)} सेकंड<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">इसी फ़ोन से ${r.same_phone} नाम</span>` : ''}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'वापस लाओ' : 'हटाओ'}</button></div>`).join('') || '<p style="margin-top:12px">अभी कोई नहीं।</p>'}</section>`;
+}
+app.addEventListener('submit', (e) => { e.preventDefault(); code = document.getElementById('code').value.trim(); act(); });
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'askclose') { ask = 'close'; return draw(); }
+  if (a === 'cancel') { ask = ''; return draw(); }
+  act(a, b.dataset.id ? +b.dataset.id : null, b.dataset.v ? +b.dataset.v : null);
+});
+code ? act() : draw();
+</script>
+</body>
+</html>

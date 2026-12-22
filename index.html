@@ -72,6 +72,10 @@
     .btn.primary { background: var(--accent); border-color: var(--accent); }
     .btn.primary:hover { background: #b91c1c; }
 
+    .quiz-card { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 16px; border-radius: var(--radius); background: #17244A; color: #fff; text-decoration: none; font-size: 1.05rem; line-height: 1.45; }
+    .quiz-card svg { width: 44px; flex: none; border-radius: 4px; }
+    .quiz-card b { display: block; font-size: 1.35rem; color: #FFC94D; }
+
     /* ---------- Section ---------- */
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -169,6 +173,11 @@
       <p class="tagline" id="tagline"></p>
       <nav class="socials" id="socials"></nav>
     </header>
+
+    <a class="quiz-card" href="quiz/">
+      <svg viewBox="0 0 48 60" aria-hidden="true"><rect width="48" height="60" fill="#0A1226"/><rect x="4" y="4" width="40" height="56" fill="#FFC94D"/><path d="M24 4V60M4 24H44" stroke="#0A1226" stroke-width="2.5"/><path d="M11 60C11 46 17 42 21 40C18 37 16.500 34 17 30C18 25 21 23 24 23C28 23 31 26 31 31C31 34 30 37 27.500 40C32 42 37 46 37 60Z" fill="#0A1226"/></svg>
+      <span><b>क्विज़ खेलो</b>जीतो और अगली कहानी के किरदार बनो</span>
+    </a>
 
     <div id="featuredWrap"></div>
 
