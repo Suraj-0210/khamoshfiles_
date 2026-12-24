@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ख़ामोश फ़ाइल्स क्विज़</title>
-<meta name="description" content="कहानी के 5 सवालों के सही जवाब दो और अगली कहानी के किरदार बनो।">
+<meta name="description" content="कहानी के 5 सवालों के जवाब दो और अगली कहानी के किरदार बनो।">
 <meta name="theme-color" content="#0D1730">
 <meta property="og:title" content="ख़ामोश फ़ाइल्स क्विज़">
 <meta property="og:description" content="सबसे तेज़ 3 लोग अगली कहानी के किरदार बनेंगे।">
@@ -82,16 +82,16 @@ legend{padding:0;margin:0 0 24px}
 'use strict';
 const COPY = {
   hi: {
-    case: 'केस नंबर', head: 'अगली कहानी में आपका नाम', sub: '5 सवालों के सही जवाब दो। सबसे तेज़ 3 लोग जीतेंगे।',
+    case: 'केस नंबर', head: 'अगली कहानी में आपका नाम', sub: '5 में से कम से कम 3 सही करो। सबसे ज़्यादा सही वाले 3 लोग जीतेंगे। बराबरी हुई तो जो तेज़, वो आगे।',
     name: 'आपका नाम', insta: 'इंस्टाग्राम नाम', instaNote: 'इंस्टाग्राम नाम साइट पर किसी को नहीं दिखेगा।',
     consent: 'मेरा नाम कहानी में ले सकते हो, विलेन का भी', start: 'शुरू करो', starting: 'रुको…',
     chars: 'अगली कहानी के किरदार', charsNow: 'अभी के टॉप 3', here: 'यहाँ आपका नाम?', empty: 'खाली है', lb: 'लीडरबोर्ड देखो',
     question: 'सवाल', next: 'आगे बढ़ो', send: 'जवाब भेजो', sending: 'भेज रहे हैं…',
     right: (n) => `5 में से ${n} सही`, time: 'आपका समय',
-    all5: (r) => r <= 3 ? `आप अभी ${r} नंबर पर हो! कोई आपसे तेज़ न हो जाए, इसलिए देखते रहना।` : `आप अभी ${r} नंबर पर हो। टॉप 3 में आने के लिए और तेज़ खेलो।`,
-    not5: 'जीतने के लिए पाँचों जवाब सही चाहिए। वीडियो फिर से देखो और दोबारा खेलो।',
+    ranked: (r) => r <= 3 ? `आप अभी ${r} नंबर पर हो! कोई आपसे आगे न निकल जाए, इसलिए देखते रहना।` : `आप अभी ${r} नंबर पर हो। टॉप 3 में आने के लिए ज़्यादा सही करो या और तेज़ खेलो।`,
+    low: 'लीडरबोर्ड में आने के लिए कम से कम 3 सही चाहिए। वीडियो फिर से देखो और दोबारा खेलो।',
     fast: 'यह समय बहुत कम है, इसलिए गिना नहीं गया। दोबारा खेलो।',
-    again: 'दोबारा खेलो', video: 'वीडियो देखो', againNote: 'हर बार सवाल बदलेंगे। आपका सबसे अच्छा समय गिना जाएगा।',
+    again: 'दोबारा खेलो', video: 'वीडियो देखो', againNote: 'हर बार सवाल बदलेंगे। आपका सबसे अच्छा खेल गिना जाएगा।',
     board: 'लीडरबोर्ड', ep: 'एपिसोड', all: 'अब तक', epNote: 'टॉप 3 अगली कहानी के किरदार बनेंगे।', epDone: 'क्विज़ बंद हो गया। ये अगली कहानी के किरदार हैं।',
     you: 'आप', none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 3 में आया।',
     allNone: 'पहले विनर्स इस एपिसोड के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 3 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
@@ -101,16 +101,16 @@ const COPY = {
       slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'बहुत देर हो गई। दोबारा शुरू करो।' }
   },
   en: {
-    case: 'Case No.', head: 'Your name in the next story', sub: 'Answer 5 questions correctly. The 3 fastest people win.',
+    case: 'Case No.', head: 'Your name in the next story', sub: 'Get at least 3 of 5 right. The 3 people with the most correct answers win. If tied, the faster one is ahead.',
     name: 'Your name', insta: 'Instagram name', instaNote: 'Your Instagram name is not shown on the site.',
     consent: 'You can use my name in the story, even for the villain', start: 'Start', starting: 'Wait…',
-    chars: 'Next story’s characters', charsNow: 'Top 5 right now', here: 'Your name here?', empty: 'Empty', lb: 'See leaderboard',
+    chars: 'Next story’s characters', charsNow: 'Top 3 right now', here: 'Your name here?', empty: 'Empty', lb: 'See leaderboard',
     question: 'Question', next: 'Next', send: 'Send answers', sending: 'Sending…',
     right: (n) => `${n} out of 5 correct`, time: 'Your time',
-    all5: (r) => r <= 3 ? `You are number ${r} right now! Keep checking in case someone beats you.` : `You are number ${r} right now. Play faster to reach the top 3.`,
-    not5: 'You need all 5 correct to win. Watch the video again and replay.',
+    ranked: (r) => r <= 3 ? `You are number ${r} right now! Keep checking in case someone beats you.` : `You are number ${r} right now. Get more right or play faster to reach the top 3.`,
+    low: 'You need at least 3 correct to reach the leaderboard. Watch the video again and replay.',
     fast: 'That time is too short to count. Play again.',
-    again: 'Play again', video: 'Watch the video', againNote: 'The questions change each time. Your best time counts.',
+    again: 'Play again', video: 'Watch the video', againNote: 'The questions change each time. Your best game counts.',
     board: 'Leaderboard', ep: 'Episode', all: 'All time', epNote: 'The top 3 become characters in the next story.', epDone: 'The quiz has closed. These are the next story’s characters.',
     you: 'You', none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 3.',
     allNone: 'The first winners appear here after this episode.', badge: 'Detective', badgeNote: 'Reach the top 3 three times to become a Detective.', times: (n) => `${n}×`,
@@ -186,12 +186,12 @@ const VIEWS = {
   result() {
     const t = L(), r = S.result;
     return top_() + `<div class="score"><h1 tabindex="-1">${t.right(r.score)}</h1><div class="big">${clock(r.ms)}</div><div style="font-weight:600">${t.time}</div></div>
-      <p style="font-size:23px">${r.score < 5 ? t.not5 : r.rank ? t.all5(r.rank) : t.fast}</p><p class="note">${t.againNote}</p>
+      <p style="font-size:23px">${r.score < 3 ? t.low : r.rank ? t.ranked(r.rank) : t.fast}</p><p class="note">${t.againNote}</p>
       <div class="stack bottom"><p class="err" role="alert">${S.err ? msg(S.err) : ''}</p><button class="btn line" data-do="board">${t.lb}</button><button class="btn glow" data-do="again" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.again}</button>${videoBtn()}</div>`;
   },
   board() {
     const t = L(), st = S.state, ep = S.tab === 'ep';
-    const row = (r) => `<div class="row"><span class="n">${r.rank}</span><span class="who">${esc(r.name)}${st.me?.rank === r.rank ? ` (${t.you})` : ''}</span><span class="t">${clock(r.ms, true)}</span></div>`;
+    const row = (r) => `<div class="row"><span class="n">${r.rank}</span><span class="who">${esc(r.name)}${st.me?.rank === r.rank ? ` (${t.you})` : ''}</span><span class="t">${r.score}/5 · ${clock(r.ms, true)}</span></div>`;
     const rest = st.top.slice(3);
     const one = `<p>${st.open ? t.epNote : t.epDone}</p>` + (st.top.length ? `<div class="win">${st.top.slice(0, 3).map(row).join('')}</div>` : `<p class="note">${t.none}</p>`) +
       (rest.length ? `<div class="rows" style="padding:0 16px">${rest.map(row).join('')}</div>` : '') + (st.me && st.me.rank > 10 ? `<div class="me">${row(st.me)}</div>` : '');
