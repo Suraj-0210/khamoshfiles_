@@ -22,6 +22,7 @@ form,.box{background:var(--panel);border-radius:8px;padding:18px;display:flex;fl
 .row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .row .n{width:28px;font-weight:700}.row .who{flex:1;min-width:0;overflow-wrap:anywhere}.row a{color:var(--glow);display:inline-block;padding:4px 0}
 .row.win .n{color:var(--glow)}.row.off .who b{text-decoration:line-through}
+details{margin-top:4px}summary{cursor:pointer;color:var(--soft);padding:6px 0}.games{margin:4px 0 8px;padding:0;list-style:none;font-size:16px}.games li{padding:3px 0;color:var(--soft)}
 [aria-pressed=true]{background:var(--glow);color:var(--night)}
 </style>
 </head>
@@ -56,18 +57,27 @@ async function act(action = 'view', id = null, value = null) {
   }
   busy = false; draw();
 }
+const when = (t) => new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+function games(id) {
+  const g = (d.attempts || []).find((x) => x.id === id);
+  if (!g) return '';
+  const more = g.finished + g.unfinished - g.games.length;
+  return `<details><summary>Attempts: <b>${g.finished}</b> finished${g.unfinished ? ` · ${g.unfinished} left midway` : ''}</summary><ul class="games">${g.games.map((a) => `<li>${when(a.at)} · ${a.score === null ? 'left midway' : `${a.score}/5 · ${(a.ms / 1000).toFixed(1)} sec`}</li>`).join('')}${more > 0 ? `<li>and ${more} older</li>` : ''}</ul></details>`;
+}
 function draw() {
   if (!d) {
     app.innerHTML = `<h1>Quiz admin</h1><form><label for="code">Password</label><input id="code" type="password" autocomplete="current-password"><p class="err" role="alert">${err}</p><button class="glow">Open</button></form>`;
     return;
   }
+  const listed = new Set(d.rows.map((r) => r.id)), others = (d.attempts || []).filter((x) => !listed.has(x.id));
   const parts = Array.from({ length: d.parts }, (_, i) => `<button data-a="parts" data-v="${i + 1}" aria-pressed="${d.parts_out === i + 1}">Part ${i + 1}</button>`).join('');
   app.innerHTML = `<h1>Episode ${d.episode}: ${esc(title || d.title)}</h1><p class="err" role="alert">${err}</p>
     <div class="box"><p>${d.open ? 'The quiz is open' : 'The quiz is closed. The top 3 are final.'}</p><p class="soft">Players: ${d.people} · Games played: ${d.plays}</p>
       ${ask === 'close' ? `<p>Close the quiz? Nobody will be able to play after this.</p><div class="line"><button class="danger" data-a="close">Yes, close it</button><button data-a="cancel">Cancel</button></div>`
       : `<div class="line">${d.open ? '<button data-a="askclose">Close quiz</button>' : '<button data-a="reopen">Reopen quiz</button>'}<button data-a="view">Refresh</button></div>`}</div>
     <div class="box"><h2>Parts posted so far</h2><p class="soft">Tap the latest part as soon as it is on Instagram. Questions live now: ${d.ready}.</p><div class="line">${parts}</div></div>
-    <section><h2>Players with 3 or more correct</h2><p class="soft">Only you can see Instagram names.</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 3 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${r.score}/5 · ${(r.ms / 1000).toFixed(1)} sec<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">${r.same_phone} names from this phone</span>` : ''}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'Restore' : 'Remove'}</button></div>`).join('') || '<p style="margin-top:12px">Nobody yet.</p>'}</section>`;
+    <section><h2>Players with 3 or more correct</h2><p class="soft">Only you can see Instagram names.</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 3 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${r.score}/5 · ${(r.ms / 1000).toFixed(1)} sec<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">${r.same_phone} names from this phone</span>` : ''}${games(r.id)}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'Restore' : 'Remove'}</button></div>`).join('') || '<p style="margin-top:12px">Nobody yet.</p>'}</section>
+    ${others.length ? `<section><h2>Other players</h2><p class="soft">Played, but no result that counts yet.</p>${others.map((r) => `<div class="row"><span class="who"><b>${esc(r.name)}</b><br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${games(r.id)}</span></div>`).join('')}</section>` : ''}`;
 }
 app.addEventListener('submit', (e) => { e.preventDefault(); code = document.getElementById('code').value.trim(); act(); });
 app.addEventListener('click', (e) => {
