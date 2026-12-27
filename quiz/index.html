@@ -95,7 +95,7 @@ const COPY = {
     board: 'लीडरबोर्ड', ep: 'एपिसोड', all: 'अब तक', epNote: 'टॉप 3 अगली कहानी के किरदार बनेंगे।', epDone: 'क्विज़ बंद हो गया। ये अगली कहानी के किरदार हैं।',
     you: 'आप', none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 3 में आया।',
     allNone: 'पहले विनर्स इस एपिसोड के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 3 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
-    play: 'क्विज़ खेलो', home: 'वापस जाओ', closed: 'क्विज़ अभी बंद है', closedNote: 'अगले एपिसोड के साथ नया क्विज़ आएगा। तब तक वीडियो देखो।',
+    play: 'क्विज़ खेलो', home: 'वापस जाओ', winner: 'विनर हैं? फ़ॉर्म भरिए', closed: 'क्विज़ अभी बंद है', closedNote: 'अगले एपिसोड के साथ नया क्विज़ आएगा। तब तक वीडियो देखो।',
     loading: 'खुल रहा है…', retry: 'फिर से कोशिश करो', offline: 'इंटरनेट नहीं चल रहा। फिर से कोशिश करो।',
     e: { bad_name: 'अपना नाम लिखो (2 से 24 अक्षर)।', bad_insta: 'सही इंस्टाग्राम नाम लिखो, जैसे @khamoshfiles_', no_consent: 'खेलने के लिए ऊपर वाले डिब्बे पर टिक करो।',
       slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'बहुत देर हो गई। दोबारा शुरू करो।' }
@@ -114,7 +114,7 @@ const COPY = {
     board: 'Leaderboard', ep: 'Episode', all: 'All time', epNote: 'The top 3 become characters in the next story.', epDone: 'The quiz has closed. These are the next story’s characters.',
     you: 'You', none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 3.',
     allNone: 'The first winners appear here after this episode.', badge: 'Detective', badgeNote: 'Reach the top 3 three times to become a Detective.', times: (n) => `${n}×`,
-    play: 'Play the quiz', home: 'Go back', closed: 'The quiz is closed right now', closedNote: 'A new quiz comes with the next episode. Watch the videos until then.',
+    play: 'Play the quiz', home: 'Go back', winner: 'Are you a winner? Fill the form', closed: 'The quiz is closed right now', closedNote: 'A new quiz comes with the next episode. Watch the videos until then.',
     loading: 'Opening…', retry: 'Try again', offline: 'No internet connection. Try again.',
     e: { bad_name: 'Enter your name (2 to 24 letters).', bad_insta: 'Enter a valid Instagram name, like @khamoshfiles_', no_consent: 'Tick the box above to play.',
       slow_down: 'Wait a minute, then play again.', closed: 'The quiz has closed.', too_late: 'That took too long. Start again.' }
@@ -172,9 +172,9 @@ const VIEWS = {
         <label class="check"><input type="checkbox" name="consent" ${S.form.consent ? 'checked' : ''}><span>${t.consent}</span></label>
         <p class="err" role="alert">${S.err ? msg(S.err) : ''}</p>
         <button class="btn glow" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.start}</button></form>`
-      : `<div class="in"><h1 tabindex="-1">${t.closed}</h1><p>${t.closedNote}</p>${videoBtn()}</div>`;
+      : `<div class="in"><h1 tabindex="-1">${t.closed}</h1><p>${t.closedNote}</p><a class="btn glow" href="../winner/">${t.winner}</a>${videoBtn()}</div>`;
     return top_() + `<div>${ep ? `<div class="tab">${t.case} ${ep.id}: ${esc(S.lang === 'en' ? ep.title_en : ep.title_hi)}</div>` : ''}<div class="file">${ART}${body}</div></div>` +
-      (ep ? `<section><h2>${t.chars}</h2>${st.open && top.length ? `<p class="note">${t.charsNow}</p>` : ''}<div class="rows slot">${slots}</div></section><button class="btn line" data-do="board">${t.lb}</button>` : '');
+      (ep ? `<section><h2>${t.chars}</h2>${st.open && top.length ? `<p class="note">${t.charsNow}</p>` : ''}<div class="rows slot">${slots}</div></section><button class="btn line" data-do="board">${t.lb}</button>${st.open ? `<p class="note" style="text-align:center"><a href="../winner/" style="color:var(--glow);display:inline-block;padding:8px">${t.winner}</a></p>` : ''}` : '');
   },
   quiz() {
     const t = L(), z = S.quiz, q = z.questions[z.i], last = z.i === 4;
