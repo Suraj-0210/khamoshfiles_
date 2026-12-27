@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>विनर फ़ॉर्म · ख़ामोश फ़ाइल्स</title>
+<meta name="theme-color" content="#0D1730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+:root{--night:#0D1730;--panel:#17244A;--panel2:#26376A;--line:#3A4C86;--glow:#FFC94D;--soft:#C9D2EA;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#fff;font:400 20px/1.5 Mukta,"Noto Sans Devanagari",sans-serif}
+main{max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:20px 16px 36px;display:flex;flex-direction:column;gap:26px}
+h1,h2,p,ul{margin:0}
+h1,h2,.brand{font-family:"Rozha One",Mukta,serif;font-weight:400;text-wrap:balance;line-height:1.3}
+h1{font-size:38px}h1:focus{outline:none}h2{font-size:27px}
+.brand{font-size:24px;color:#fff;text-decoration:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.seg{display:flex;background:var(--panel2);border-radius:8px;padding:3px;flex:none}
+.seg button{border:0;border-radius:6px;background:none;color:#fff;font-weight:700;font-size:17px;min-height:44px;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--glow);color:var(--night)}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:14px;font-weight:700;font-size:24px;line-height:1.4;background:var(--glow);color:var(--night)}
+.btn.line{background:none;border:2px solid var(--line);color:#fff;font-size:20px;padding:11px}
+.btn:disabled{background:var(--panel2);color:var(--soft);cursor:default}
+.soft{color:var(--soft)}.small{font-size:18px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.tab{display:inline-block;background:var(--panel2);font-weight:700;font-size:18px;line-height:1.4;padding:8px 18px 6px;border-radius:8px 8px 0 0}
+.file{background:var(--panel);border-radius:0 8px 8px 8px;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
+form{display:flex;flex-direction:column;gap:32px}
+.file form{gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+legend{padding:0;margin:0 0 10px;font-family:"Rozha One",Mukta,serif;font-size:27px;line-height:1.3}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.field input,textarea{border:0;border-radius:8px;background:#fff;color:var(--night);font-weight:600;font-size:21px;padding:12px 14px;width:100%;color-scheme:light}
+.field input{height:58px}textarea{min-height:96px;resize:vertical;line-height:1.4}
+::placeholder{color:#5B6684;opacity:1}
+#key{font-variant-numeric:tabular-nums;letter-spacing:.04em;text-transform:uppercase}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:700;line-height:1.3;cursor:pointer}
+.opt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--night)}
+.opt small{display:block;font-size:17px;font-weight:400;color:var(--soft)}
+.opt:has(:checked){background:var(--glow);border-color:var(--glow);color:var(--night)}
+.opt:has(:checked) small{color:var(--night)}
+.opt:focus-within{outline:3px solid #fff;outline-offset:3px}
+.check{display:flex;gap:14px;font-size:19px;line-height:1.45;padding:6px 0;cursor:pointer}
+.check input{width:28px;height:28px;margin:0;flex:none;accent-color:var(--glow)}
+.drop{display:flex;align-items:center;gap:16px;background:var(--panel);border:2px dashed var(--soft);border-radius:8px;padding:16px;min-height:120px;cursor:pointer;font-weight:700}
+.drop img{width:104px;height:132px;object-fit:cover;border-radius:6px;flex:none}
+.drop svg{flex:none}
+.drop:focus-within{outline:3px solid #fff;outline-offset:3px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.err{color:#FFB3A8;font-weight:600}.err:empty{display:none}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px}dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+ul{padding-left:22px}li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../quiz/config.js"></script>
+<script>
+'use strict';
+const COPY = {
+  hi: {
+    head: 'विनर फ़ॉर्म', sub: 'बधाई हो! अगली कहानी में एक किरदार आपके नाम का होगा। हमने जो key भेजी है, उसे यहाँ डालिए।',
+    key: 'आपकी key', open: 'फ़ॉर्म खोलिए', wait: 'रुकिए…', keyNote: 'एक key से एक ही फ़ॉर्म भरा जा सकता है, इसलिए इसे किसी को मत भेजिए।',
+    hello: (n) => `बधाई हो, ${n}!`, won: (r) => `आप क्विज़ में ${r} नंबर पर रहे। अपने किरदार के बारे में बताइए, 2 मिनट लगेंगे।`, ep: 'एपिसोड',
+    name: 'कहानी में आपका नाम', nameNote: 'किरदार का यही नाम होगा।',
+    gender: 'किरदार कैसा हो?', g: { m: 'पुरुष', f: 'महिला', any: 'आप तय कीजिए' },
+    role: 'कौन सा किरदार पसंद है?', roleNote: 'हम कोशिश करेंगे, पर आख़िरी फ़ैसला कहानी के हिसाब से होगा।',
+    r: { detective: 'जासूस', friend: 'दोस्त', witness: 'गवाह', any: 'कोई भी' },
+    note: 'कुछ ख़ास दिखाना है?', notePh: 'जैसे: चश्मा, नीली शर्ट, लंबे बाल', opt: '(ज़रूरी नहीं)',
+    face: 'क्या किरदार आप जैसा दिखे?', yes: 'हाँ, मेरा कार्टून बनाइए', yesNote: 'आपकी एक फ़ोटो चाहिए। उम्र 18 साल या ज़्यादा।', no: 'नहीं, सिर्फ़ मेरा नाम', noNote: 'चेहरा हम अपने मन से बनाएँगे।',
+    photo: 'अपनी फ़ोटो चुनिए', photoNote: 'सामने से, अच्छी रोशनी में, सिर्फ़ आप', change: 'फ़ोटो बदलिए',
+    adult: 'मेरी उम्र 18 साल या उससे ज़्यादा है।', consent: 'यह मेरी अपनी फ़ोटो है। मेरे नाम और मेरे कार्टून को ख़ामोश फ़ाइल्स के वीडियो में इस्तेमाल कर सकते हैं।',
+    tag: 'वीडियो में मेरा इंस्टाग्राम टैग कर सकते हैं।',
+    safeH: 'आपकी फ़ोटो का क्या होगा', safe: ['फ़ोटो सिर्फ़ हमारी टीम देखेगी। वह साइट या वीडियो में नहीं आएगी।', 'उससे सिर्फ़ आपका कार्टून बनेगा, जो पहले आपको दिखाया जाएगा।', 'फ़ोटो 30 दिन के अंदर अपने आप हट जाएगी।', 'आप इसी key से अपनी फ़ोटो कभी भी हटा सकते हैं।'],
+    once: 'भेजने से पहले एक बार देख लीजिए। फ़ॉर्म एक ही बार भेज सकते हैं।', send: 'फ़ॉर्म भेजिए', sending: 'भेज रहे हैं…',
+    done: 'आपका फ़ॉर्म मिल गया', doneNote: 'शुक्रिया! आगे की बात हम आपको इंस्टाग्राम पर बताएँगे।', doneCartoon: 'शुक्रिया! कार्टून बनते ही पहले आपको इंस्टाग्राम पर दिखाएँगे।',
+    d: { name: 'नाम', gender: 'किरदार', role: 'पसंद', note: 'ख़ास बात', face: 'चेहरा', tag: 'टैग' }, dYes: 'आपका कार्टून', dNo: 'सिर्फ़ नाम', tYes: 'हाँ', tNo: 'नहीं',
+    remove: 'मेरी फ़ोटो हटाइए', removeAsk: 'फ़ोटो हट जाएगी और कार्टून के लिए आपकी हाँ वापस हो जाएगी। नाम कहानी में रहेगा।', removeYes: 'हाँ, हटाइए', cancel: 'रहने दीजिए',
+    removed: 'आपकी फ़ोटो हटा दी गई है।', until: (t) => `फ़ॉर्म ${t} तक भर सकते हैं।`,
+    e: { bad_key: 'यह key सही नहीं है। मैसेज से कॉपी करके दोबारा डालिए।', expired: 'इस key का समय ख़त्म हो गया है। हमें इंस्टाग्राम पर मैसेज कीजिए।', bad_name: 'नाम 2 से 24 अक्षर का लिखिए।', bad_note: 'ख़ास बात 150 अक्षर से कम में लिखिए।',
+      used: 'इस key से फ़ॉर्म पहले ही भेजा जा चुका है।', bad_gender: 'किरदार कैसा हो, यह चुनिए।', bad_role: 'एक किरदार चुनिए।', no_face: 'कार्टून या सिर्फ़ नाम, एक चुनिए।', not_adult: 'कार्टून के लिए उम्र 18 साल या ज़्यादा होनी चाहिए। नहीं तो "सिर्फ़ मेरा नाम" चुनिए।', no_consent: 'कार्टून के लिए अपनी मंज़ूरी पर टिक कीजिए।',
+      no_photo: 'अपनी फ़ोटो चुनिए।', bad_photo: 'यह फ़ोटो नहीं खुली। दूसरी JPG या PNG फ़ोटो चुनिए।', net: 'फ़ॉर्म नहीं भेज पाए। इंटरनेट देखकर दोबारा कोशिश कीजिए।' }
+  },
+  en: {
+    head: 'Winner form', sub: 'Congratulations! A character in the next story will carry your name. Enter the key we sent you.',
+    key: 'Your key', open: 'Open the form', wait: 'Wait…', keyNote: 'One key works for one form only, so please do not share it.',
+    hello: (n) => `Congratulations, ${n}!`, won: (r) => `You finished number ${r} in the quiz. Tell us about your character. It takes 2 minutes.`, ep: 'Episode',
+    name: 'Your name in the story', nameNote: 'The character will have this name.',
+    gender: 'Your character is', g: { m: 'A man', f: 'A woman', any: 'You decide' },
+    role: 'Which character do you like?', roleNote: 'We will try, but the story decides in the end.',
+    r: { detective: 'Detective', friend: 'Friend', witness: 'Witness', any: 'Any of them' },
+    note: 'Anything special to show?', notePh: 'Like: glasses, blue shirt, long hair', opt: '(optional)',
+    face: 'Should the character look like you?', yes: 'Yes, draw my cartoon', yesNote: 'We need one photo. You must be 18 or older.', no: 'No, only my name', noNote: 'We will make up the face.',
+    photo: 'Choose your photo', photoNote: 'Facing the camera, good light, only you', change: 'Change photo',
+    adult: 'I am 18 or older.', consent: 'This is my own photo. Khamosh Files can use my name and my cartoon in its videos.',
+    tag: 'You can tag my Instagram in the video.',
+    safeH: 'What happens to your photo', safe: ['Only our team sees it. It will not appear on the site or in the video.', 'We use it only to draw your cartoon, and we show you the cartoon first.', 'It is deleted automatically within 30 days.', 'You can delete it any time with this same key.'],
+    once: 'Please check it before sending. The form can be sent only once.', send: 'Send the form', sending: 'Sending…',
+    done: 'We have your form', doneNote: 'Thank you! We will tell you what happens next on Instagram.', doneCartoon: 'Thank you! We will show you the cartoon on Instagram first.',
+    d: { name: 'Name', gender: 'Character', role: 'Choice', note: 'Special', face: 'Face', tag: 'Tag' }, dYes: 'Your cartoon', dNo: 'Only the name', tYes: 'Yes', tNo: 'No',
+    remove: 'Delete my photo', removeAsk: 'Your photo will be deleted and your yes for the cartoon withdrawn. Your name stays in the story.', removeYes: 'Yes, delete it', cancel: 'Keep it',
+    removed: 'Your photo has been deleted.', until: (t) => `You can fill the form until ${t}.`,
+    e: { bad_key: 'This key is not right. Copy it from the message and try again.', expired: 'This key has expired. Please message us on Instagram.', bad_name: 'Write a name of 2 to 24 letters.', bad_note: 'Keep the special note under 150 letters.',
+      used: 'A form has already been sent with this key.', bad_gender: 'Choose what your character is.', bad_role: 'Choose a character.', no_face: 'Choose a cartoon or only your name.', not_adult: 'You must be 18 or older for the cartoon. If not, choose "only my name".', no_consent: 'Tick your permission for the cartoon.',
+      no_photo: 'Choose your photo.', bad_photo: 'This photo did not open. Choose another JPG or PNG photo.', net: 'Could not send. Check your internet and try again.' }
+  }
+};
+const CFG = window.KF_CONFIG, app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+let lang = 'hi', key = '', d = null, view = 'key', err = '', busy = false, photo = '', ask = false, removed = false, f = {};
+try { lang = localStorage.getItem('kf-lang') === 'en' ? 'en' : 'hi'; } catch (e) {}
+try { key = decodeURIComponent(location.hash.slice(1)).slice(0, 60); } catch (e) {}
+async function rpc(action, data = {}) {
+  const headers = { 'Content-Type': 'application/json', apikey: CFG.key };
+  const r = await fetch(CFG.url + '/rest/v1/rpc/winner_form', { method: 'POST', headers, body: JSON.stringify({ p_key: key, p_action: action, p_data: data }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.message);
+  return j;
+}
+const why = (e) => COPY[lang].e[e.message] ? e.message : 'net';
+function fill() { f = { story_name: d.story_name || d.name, gender: d.gender || '', role: d.role || '', note: d.note || '', cartoon: d.submitted ? (d.cartoon ? 'yes' : 'no') : '', tag: !!d.tag, adult: false, consent: false }; photo = ''; }
+function keep() {
+  const form = app.querySelector('#survey'); if (!form) { const k = app.querySelector('#key'); if (k) key = k.value; return; }
+  const v = new FormData(form);
+  f = { story_name: v.get('story_name'), gender: v.get('gender') || '', role: v.get('role') || '', note: v.get('note'), cartoon: v.get('cartoon') || '', tag: v.has('tag'), adult: v.has('adult'), consent: v.has('consent') };
+}
+const bar = (t) => `<div class="bar"><a class="brand" href="/">ख़ामोश फ़ाइल्स</a><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="hi" aria-pressed="${lang === 'hi'}">हिंदी</button><button type="button" data-lang="en" aria-pressed="${lang === 'en'}">English</button></div></div>`;
+const radio = (n, o, cur) => Object.entries(o).map(([v, l]) => `<label class="opt"><input type="radio" name="${n}" value="${v}"${cur === v ? ' checked' : ''}><span>${l}</span></label>`).join('');
+const errP = (t) => `<p class="err" id="err" role="alert">${err ? t.e[err] : ''}</p>`;
+function drop(t) {
+  return photo ? `<img src="data:image/jpeg;base64,${photo}" alt=""><span>${t.change}</span>`
+    : `<svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#FFC94D" stroke-width="4" aria-hidden="true"><circle cx="28" cy="19" r="10"/><path d="M8 50c2-12 10-17 20-17s18 5 20 17"/></svg><span>${t.photo}<br><span class="soft small" style="font-weight:400">${t.photoNote}</span></span>`;
+}
+function draw(focus) {
+  const t = COPY[lang]; document.documentElement.lang = lang;
+  const title = d && esc(lang === 'hi' ? d.title_hi : d.title_en || d.title_hi), tab = d ? `${t.ep} ${d.episode}: ${title}` : '';
+  if (view === 'key') app.innerHTML = `${bar()}<div class="stack"><h1 tabindex="-1">${t.head}</h1><p>${t.sub}</p></div>
+    <form id="keyform" novalidate><label class="field" for="key">${t.key}<input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NAME-21-XXXX-XXXX" value="${esc(key)}"></label>${errP(t)}<button class="btn"${busy ? ' disabled' : ''}>${busy ? t.wait : t.open}</button><p class="soft small">${t.keyNote}</p></form>`;
+  if (view === 'form') app.innerHTML = `${bar()}<div><span class="tab">${tab}</span><div class="file"><h1 tabindex="-1">${t.hello(esc(d.name))}</h1><p>${t.won(d.rank)}</p><p class="soft small">${t.until(new Date(d.expires_at).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }))}</p></div></div>
+    <form id="survey" novalidate>
+      <fieldset><legend><label for="sn">${t.name}</label></legend><div class="field"><input id="sn" name="story_name" maxlength="24" autocomplete="off" value="${esc(f.story_name)}"></div><p class="soft small">${t.nameNote}</p></fieldset>
+      <fieldset><legend>${t.gender}</legend><div class="opts">${radio('gender', t.g, f.gender)}</div></fieldset>
+      <fieldset><legend>${t.role}</legend><div class="opts">${radio('role', t.r, f.role)}</div><p class="soft small">${t.roleNote}</p></fieldset>
+      <fieldset><legend><label for="nt">${t.note} <span class="soft small">${t.opt}</span></label></legend><textarea id="nt" name="note" maxlength="150" placeholder="${t.notePh}">${esc(f.note)}</textarea></fieldset>
+      <fieldset><legend>${t.face}</legend><div class="opts one">${radio('cartoon', { yes: `${t.yes}<small>${t.yesNote}</small>`, no: `${t.no}<small>${t.noNote}</small>` }, f.cartoon)}</div>
+        <div id="face" class="stack"${f.cartoon === 'yes' ? '' : ' hidden'}><label class="drop"><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><span id="drop" style="display:contents">${drop(t)}</span></label>
+          <label class="check"><input type="checkbox" name="adult"${f.adult ? ' checked' : ''}><span>${t.adult}</span></label><label class="check"><input type="checkbox" name="consent"${f.consent ? ' checked' : ''}><span>${t.consent}</span></label>
+          <div class="soft small"><b>${t.safeH}</b><ul>${t.safe.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></fieldset>
+      <div class="stack"><label class="check"><input type="checkbox" name="tag"${f.tag ? ' checked' : ''}><span>${t.tag} <span class="soft">${t.opt}</span></span></label><p class="soft small">${t.once}</p>${errP(t)}<button class="btn" id="send"${busy ? ' disabled' : ''}>${busy ? t.sending : t.send}</button></div></form>`;
+  if (view === 'done') app.innerHTML = `${bar()}<div class="stack"><h1 tabindex="-1">${t.done}</h1><p>${removed ? t.removed : d.has_photo ? t.doneCartoon : t.doneNote}</p></div>
+    <div><span class="tab">${tab}</span><div class="file"><dl><dt>${t.d.name}</dt><dd>${esc(d.story_name)}</dd><dt>${t.d.gender}</dt><dd>${t.g[d.gender]}</dd><dt>${t.d.role}</dt><dd>${t.r[d.role]}</dd>${d.note ? `<dt>${t.d.note}</dt><dd>${esc(d.note)}</dd>` : ''}<dt>${t.d.face}</dt><dd>${d.cartoon ? t.dYes : t.dNo}</dd><dt>${t.d.tag}</dt><dd>${d.tag ? t.tYes : t.tNo}</dd></dl></div></div>
+    <div class="stack">${errP(t)}${ask ? `<p>${t.removeAsk}</p><button class="btn" data-a="remove">${t.removeYes}</button><button class="btn line" data-a="cancel">${t.cancel}</button>` : `${d.cartoon ? `<button class="btn line" data-a="ask">${t.remove}</button>` : ''}`}</div>`;
+  if (focus) { scrollTo(0, 0); app.querySelector('h1').focus(); }
+}
+function fail(e) { err = e; draw(); const p = app.querySelector('#err'); p.scrollIntoView({ block: 'center' }); }
+async function openKey() {
+  if (!key.trim()) return fail('bad_key');
+  busy = true; err = ''; draw();
+  try { d = await rpc('open'); busy = false; fill(); view = d.submitted ? 'done' : 'form'; history.replaceState(null, '', location.pathname); draw(true); }
+  catch (e) { busy = false; fail(why(e)); }
+}
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.86).split(',')[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+app.addEventListener('submit', async (e) => {
+  e.preventDefault(); if (busy) return; keep();
+  if (e.target.id === 'keyform') return openKey();
+  const bad = f.story_name.trim().length < 2 ? 'bad_name' : !f.gender ? 'bad_gender' : !f.role ? 'bad_role' : !f.cartoon ? 'no_face'
+    : f.cartoon === 'yes' ? (!photo ? 'no_photo' : !f.adult ? 'not_adult' : !f.consent ? 'no_consent' : '') : '';
+  if (bad) return fail(bad);
+  busy = true; err = ''; const b = app.querySelector('#send'); b.disabled = true; b.textContent = COPY[lang].sending;
+  try { d = await rpc('submit', { ...f, photo: f.cartoon === 'yes' ? photo : '' }); busy = false; photo = ''; removed = false; view = 'done'; draw(true); }
+  catch (x) { busy = false; fail(why(x)); }
+});
+app.addEventListener('change', async (e) => {
+  if (e.target.name === 'cartoon') app.querySelector('#face').hidden = e.target.value !== 'yes';
+  if (e.target.id === 'file' && e.target.files[0]) {
+    try { photo = await shrink(e.target.files[0]); err = ''; app.querySelector('#err').textContent = ''; } catch (x) { photo = ''; keep(); return fail('bad_photo'); }
+    app.querySelector('#drop').innerHTML = drop(COPY[lang]);
+  }
+});
+app.addEventListener('click', async (e) => {
+  const l = e.target.closest('[data-lang]'), a = e.target.closest('[data-a]')?.dataset.a;
+  if (l && !busy) { keep(); lang = l.dataset.lang; try { localStorage.setItem('kf-lang', lang); } catch (x) {} return draw(); }
+  if (a === 'ask' || a === 'cancel') { ask = a === 'ask'; draw(); }
+  if (a === 'remove' && !busy) { busy = true; try { d = await rpc('remove'); ask = false; removed = true; err = ''; busy = false; draw(true); } catch (x) { busy = false; fail(why(x)); } }
+});
+key ? openKey() : draw();
+</script>
+</body>
+</html>

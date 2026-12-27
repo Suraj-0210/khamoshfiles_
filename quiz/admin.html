@@ -33,7 +33,7 @@ details{margin-top:4px}summary{cursor:pointer;color:var(--soft);padding:6px 0}.g
 const CFG = window.KF_CONFIG, app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const ERR = { wrong_code: 'Wrong password.', closed: 'The quiz is already closed.' };
-let code = '', title = '', d = null, err = '', ask = '', busy = false;
+let win = null, pic = null, copied = null, code = '', title = '', d = null, err = '', ask = '', busy = false;
 try { code = localStorage.getItem('kf-admin') || ''; } catch (e) {}
 async function act(action = 'view', id = null, value = null) {
   if (busy) return;
@@ -49,13 +49,56 @@ async function act(action = 'view', id = null, value = null) {
       const q = await fetch(CFG.url + '/rest/v1/rpc/quiz_state', { method: 'POST', headers, body: '{}' }).then((x) => x.json()).catch(() => null);
       title = q?.episode?.title_en || '';
     }
-    d = j;
+    d = j; win = await winners().catch(() => win);
     try { localStorage.setItem('kf-admin', code); } catch (e) {}
   } catch (e) {
     err = ERR[e.message] || 'Could not connect. Try again.';
     if (e.message === 'wrong_code') { d = null; code = ''; try { localStorage.removeItem('kf-admin'); } catch (x) {} }
   }
   busy = false; draw();
+}
+async function winners(action = 'view', episode = null, player = null) {
+  const headers = { 'Content-Type': 'application/json', apikey: CFG.key };
+  const r = await fetch(CFG.url + '/rest/v1/rpc/winner_admin', { method: 'POST', headers, body: JSON.stringify({ p_code: code, p_action: action, p_episode: episode, p_player: player }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.message);
+  return j;
+}
+async function winAct(action, w) {
+  if (busy) return;
+  busy = true; err = ''; copied = null;
+  try {
+    if (action === 'photo') pic = { id: w.episode + '-' + w.player, src: 'data:image/jpeg;base64,' + (await winners('photo', w.episode, w.player)).photo };
+    else { win = await winners(action, w.episode, w.player); pic = null; }
+  } catch (e) { err = ERR[e.message] || 'Could not connect. Try again.'; }
+  busy = false; ask = ''; draw();
+}
+const dm = (w) => `Badhai ho ${w.name}! 🎉 Aap Khamosh Files quiz (Episode ${w.episode}) ke winner hain. Agli kahani mein ek kirdaar aapke naam ka hoga ❤️
+
+Kripya yeh chhota sa form bhar dijiye:
+khamoshfiles.in/winner
+
+Aapki key: ${w.key}
+
+Form ${when(w.expires_at)} tak khula hai. Ek key se ek hi form bharta hai, isliye ise kisi ko mat bhejiye 🙏`;
+const GEN = { m: 'Man', f: 'Woman', any: 'We decide' }, ROLE = { detective: 'Detective', friend: 'Friend', witness: 'Witness', any: 'Any' };
+function winnerBox(w, i) {
+  const id = w.episode + '-' + w.player, b = (a, l, c = '') => `<button class="${c}" data-w="${a}" data-i="${i}">${l}</button>`;
+  const old = w.key && new Date(w.expires_at) < new Date();
+  let h = `<div class="row"><span class="n">${w.rank}</span><span class="who"><b>${esc(w.name)}</b> · Episode ${w.episode}<br><a href="https://www.instagram.com/${encodeURIComponent(w.insta)}/" target="_blank" rel="noopener">@${esc(w.insta)}</a>`;
+  if (w.key && !w.submitted_at) h += `<br>Key: <b>${esc(w.key)}</b><br><span class="soft">${old ? 'Key expired' : 'Form not filled yet. Open until ' + when(w.expires_at)}</span>`;
+  if (w.submitted_at) h += `<br><span class="soft">Form filled ${when(w.submitted_at)}</span><br>Name: <b>${esc(w.story_name)}</b><br>Character: ${GEN[w.gender]}, ${ROLE[w.role]}${w.note ? `<br>Special: ${esc(w.note)}` : ''}<br>Cartoon: <b>${w.cartoon ? 'Yes, 18+ and agreed' : 'No, only the name'}</b><br>Tag on Instagram: <b>${w.tag ? 'Yes' : 'No'}</b>`;
+  if (pic && pic.id === id) h += `<br><img src="${pic.src}" alt="Photo sent by the winner" style="max-width:100%;border-radius:8px;margin:10px 0;display:block"><a href="${pic.src}" download="winner ep${w.episode} rank${w.rank}.jpg">Download photo</a>`;
+  h += '<span class="line" style="margin-top:8px">';
+  if (ask === 'wkey' + id) h += `<span>The old key stops working, and any form or photo sent with it is erased.</span>${b('key', 'Make new key', 'danger')}${b('no', 'Cancel')}`;
+  else if (ask === 'wdel' + id) h += `<span>Delete this photo for good?</span>${b('delete_photo', 'Yes, delete', 'danger')}${b('no', 'Cancel')}`;
+  else {
+    if (!w.key) h += b('key', 'Make key', 'glow');
+    else if (!w.submitted_at && !old) h += b('copy', copied === id ? 'Copied' : 'Copy message', 'glow');
+    if (w.has_photo) h += (pic && pic.id === id ? '' : b('photo', 'Show photo', 'glow')) + b('askdel', 'Delete photo');
+    if (w.key) h += b('askkey', 'New key');
+  }
+  return h + '</span></span></div>';
 }
 const when = (t) => new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 function games(id) {
@@ -76,11 +119,20 @@ function draw() {
       ${ask === 'close' ? `<p>Close the quiz? Nobody will be able to play after this.</p><div class="line"><button class="danger" data-a="close">Yes, close it</button><button data-a="cancel">Cancel</button></div>`
       : `<div class="line">${d.open ? '<button data-a="askclose">Close quiz</button>' : '<button data-a="reopen">Reopen quiz</button>'}<button data-a="view">Refresh</button></div>`}</div>
     <div class="box"><h2>Parts posted so far</h2><p class="soft">Tap the latest part as soon as it is on Instagram. Questions live now: ${d.ready}.</p><div class="line">${parts}</div></div>
+    ${win ? `<section><h2>Winner forms</h2><p class="soft">${win.length ? 'Make a key, copy the message and send it to the winner yourself.' : 'Winners appear here after the quiz closes.'}</p>${win.map(winnerBox).join('')}</section>` : ''}
     <section><h2>Players with 3 or more correct</h2><p class="soft">Only you can see Instagram names.</p>${d.rows.map((r) => `<div class="row ${r.hidden ? 'off' : r.rank <= 3 ? 'win' : ''}"><span class="n">${r.hidden ? '' : r.rank}</span><span class="who"><b>${esc(r.name)}</b> ${r.score}/5 · ${(r.ms / 1000).toFixed(1)} sec<br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${r.same_phone > 1 ? `<br><span class="soft">${r.same_phone} names from this phone</span>` : ''}${games(r.id)}</span><button data-a="${r.hidden ? 'show' : 'hide'}" data-id="${r.id}">${r.hidden ? 'Restore' : 'Remove'}</button></div>`).join('') || '<p style="margin-top:12px">Nobody yet.</p>'}</section>
     ${others.length ? `<section><h2>Other players</h2><p class="soft">Played, but no result that counts yet.</p>${others.map((r) => `<div class="row"><span class="who"><b>${esc(r.name)}</b><br><a href="https://www.instagram.com/${encodeURIComponent(r.insta)}/" target="_blank" rel="noopener">@${esc(r.insta)}</a>${games(r.id)}</span></div>`).join('')}</section>` : ''}`;
 }
 app.addEventListener('submit', (e) => { e.preventDefault(); code = document.getElementById('code').value.trim(); act(); });
-app.addEventListener('click', (e) => {
+app.addEventListener('click', async (e) => {
+  const k = e.target.closest('[data-w]');
+  if (k) {
+    const w = win[+k.dataset.i], id = w.episode + '-' + w.player, a = k.dataset.w;
+    if (a === 'askkey' || a === 'askdel') { ask = (a === 'askkey' ? 'wkey' : 'wdel') + id; return draw(); }
+    if (a === 'no') { ask = ''; return draw(); }
+    if (a === 'copy') { try { await navigator.clipboard.writeText(dm(w)); copied = id; } catch (x) { prompt('Copy this message', dm(w)); } return draw(); }
+    return winAct(a, w);
+  }
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
   if (a === 'askclose') { ask = 'close'; return draw(); }
