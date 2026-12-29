@@ -1,339 +1,89 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ख़ामोश फ़ाइल्स</title>
-  <meta name="description" content="ख़ामोश फ़ाइल्स — हिंदी थ्रिलर कहानियाँ। सारे वीडियो एक जगह।">
-  <meta name="theme-color" content="#0a0a0c">
-  <meta property="og:title" content="ख़ामोश फ़ाइल्स">
-  <meta property="og:description" content="हिंदी थ्रिलर कहानियाँ — सारे वीडियो एक जगह">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0c;
-      --surface: #131317;
-      --surface-2: #1a1a20;
-      --line: rgba(255,255,255,.08);
-      --line-strong: rgba(255,255,255,.16);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --faint: #71717a;
-      --accent: #dc2626;
-      --accent-soft: rgba(220,38,38,.14);
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(900px 420px at 50% -120px, rgba(220,38,38,.18), transparent 70%),
-        radial-gradient(600px 300px at 100% 100%, rgba(220,38,38,.06), transparent 70%);
-      background-attachment: fixed;
-      color: var(--text);
-      font-family: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 48px 16px 40px; }
-
-    /* ---------- Header ---------- */
-    header { text-align: center; }
-    .avatar {
-      width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%;
-      padding: 3px; background: linear-gradient(140deg, #ef4444, #7f1d1d 60%, #1f1f23);
-    }
-    .avatar-inner {
-      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-      background: #111; display: grid; place-items: center; border: 3px solid var(--bg);
-    }
-    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
-    .avatar-inner svg { width: 40px; height: 40px; color: #ef4444; }
-    h1 {
-      font-family: "Tiro Devanagari Hindi", "Noto Sans Devanagari", serif;
-      font-size: 2.1rem; font-weight: 400; letter-spacing: .3px; line-height: 1.2;
-    }
-    .handle { color: var(--faint); font-size: .85rem; margin-top: 4px; letter-spacing: .2px; }
-    .tagline { color: var(--muted); margin-top: 12px; font-size: .98rem; line-height: 1.6; }
-
-    .socials { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px; text-decoration: none;
-      font-size: .88rem; font-weight: 600; color: var(--text);
-      border: 1px solid var(--line-strong); background: rgba(255,255,255,.03);
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    .btn:hover { background: rgba(255,255,255,.07); transform: translateY(-1px); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); }
-    .btn.primary:hover { background: #b91c1c; }
-
-    .quiz-card { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 16px; border-radius: var(--radius); background: #17244A; color: #fff; text-decoration: none; font-size: 1.05rem; line-height: 1.45; }
-    .quiz-card svg { width: 44px; flex: none; border-radius: 4px; }
-    .quiz-card b { display: block; font-size: 1.35rem; color: #FFC94D; }
-
-    /* ---------- Section ---------- */
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 40px 2px 14px;
-    }
-    .section-head h2 {
-      font-family: "Noto Sans Devanagari", sans-serif;
-      font-size: .82rem; font-weight: 600; color: var(--faint);
-    }
-    .count { font-size: .78rem; color: var(--faint); }
-
-    /* ---------- Featured (latest) ---------- */
-    .featured {
-      display: block; text-decoration: none; color: var(--text);
-      border-radius: var(--radius); overflow: hidden;
-      background: var(--surface); border: 1px solid var(--line);
-      transition: border-color .2s, transform .2s;
-    }
-    .featured:hover { border-color: rgba(220,38,38,.5); transform: translateY(-2px); }
-    .featured .media { position: relative; aspect-ratio: 16/9; background: #18181b; }
-    .featured .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .featured .media::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(10,10,12,.85), transparent 55%);
-    }
-    .badge {
-      position: absolute; top: 12px; left: 12px; z-index: 2;
-      background: var(--accent); color: #fff; font-size: .7rem; font-weight: 700;
-      letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 6px;
-    }
-    .play-lg {
-      position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%);
-      width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(0,0,0,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,.25); transition: background .2s, transform .2s;
-    }
-    .featured:hover .play-lg { background: var(--accent); transform: translate(-50%,-50%) scale(1.06); }
-    .play-lg svg { width: 24px; height: 24px; margin-left: 3px; color: #fff; }
-    .featured .body { padding: 16px 18px 18px; }
-    .featured .title {
-      font-family: "Noto Sans Devanagari", "Inter", sans-serif;
-      font-size: 1.12rem; font-weight: 600; line-height: 1.45;
-    }
-
-    /* ---------- List ---------- */
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .item {
-      display: flex; gap: 14px; align-items: center;
-      padding: 10px; padding-right: 14px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--line);
-      text-decoration: none; color: var(--text);
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-    .item:hover { background: var(--surface-2); border-color: var(--line-strong); transform: translateY(-1px); }
-    .thumb {
-      position: relative; flex: 0 0 128px; aspect-ratio: 16/9; border-radius: 10px;
-      overflow: hidden; background: #18181b;
-    }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb .play-sm {
-      position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%;
-      display: grid; place-items: center; background: rgba(0,0,0,.65);
-    }
-    .thumb .play-sm svg { width: 11px; height: 11px; margin-left: 2px; color: #fff; }
-    .item .text { min-width: 0; flex: 1; }
-    .item .title {
-      font-family: "Noto Sans Devanagari", "Inter", sans-serif;
-      font-size: .95rem; font-weight: 500; line-height: 1.45;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .meta { display: flex; align-items: center; gap: 6px; color: var(--faint); font-size: .76rem; margin-top: 6px; }
-    .meta svg { width: 14px; height: 14px; color: #ef4444; }
-    .chev { flex: none; width: 18px; height: 18px; color: var(--faint); transition: transform .2s, color .2s; }
-    .item:hover .chev { transform: translateX(3px); color: var(--text); }
-
-    .msg { text-align: center; color: var(--muted); padding: 40px 0; font-size: .92rem; }
-    .skeleton { height: 92px; border-radius: 14px; background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: sh 1.4s infinite; }
-    @keyframes sh { to { background-position: -200% 0; } }
-
-    footer { text-align: center; color: var(--faint); font-size: .76rem; margin-top: 44px; line-height: 1.8; }
-    footer a { color: var(--muted); text-decoration: none; }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-    @media (max-width: 380px) { .thumb { flex-basis: 104px; } h1 { font-size: 1.8rem; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ख़ामोश फ़ाइल्स</title>
+<meta name="description" content="ख़ामोश फ़ाइल्स: हिंदी थ्रिलर कहानियाँ, पूरी वीडियो और क्विज़, एक जगह।">
+<meta name="theme-color" content="#0D1730">
+<meta property="og:title" content="ख़ामोश फ़ाइल्स">
+<meta property="og:description" content="हर कहानी में एक राज़ छुपा है। पूरी वीडियो और क्विज़, एक जगह।">
+<link rel="icon" href="logo.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="kf.css?v=1">
+<style>
+#gate{position:fixed;inset:0;z-index:5;background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 24px calc(20px + env(safe-area-inset-bottom));text-align:center;transition:opacity .5s,transform .6s cubic-bezier(.5,0,.2,1)}
+#gate[hidden]{display:none}#gate.go{opacity:0;transform:scale(2.4);pointer-events:none}
+#gate svg.key{flex:0 1 420px;min-height:150px;width:auto;max-width:82vw}
+#gate h1{font-size:clamp(42px,13.5vw,56px);line-height:1.2}#gate .btn{max-width:380px;font-size:27px;margin-top:8px}
+#gate .snd{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:18px}
+#gate .quiet{background:none;border:0;color:var(--soft);text-decoration:underline;padding:10px 16px;font-size:18px}
+@media (prefers-reduced-motion:reduce){#gate,#gate.go{transition:opacity .2s;transform:none}}
+.hero{position:relative;margin:0 -16px;background:var(--deep)}.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero span{position:absolute;left:16px;top:14px;background:var(--red);padding:4px 14px 2px;border-radius:8px;font-weight:800;font-size:18px}
+#app h1{font-size:31px;line-height:1.32}section{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.faces{display:flex;gap:11px}.faces div{flex:1;min-width:0;text-align:center;font-size:16px;line-height:1.25;color:var(--soft)}.faces img{display:block;width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:6px}.faces b{display:block;font-size:20px;color:#fff;font-weight:800}
+.case{display:flex;gap:14px;text-decoration:none;color:#fff;background:var(--panel);border-radius:12px;overflow:hidden}
+.case .n{width:86px;flex:none;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0;font-size:15px;font-weight:700;color:var(--soft)}
+.case .n b{font:400 40px/1.1 "Rozha One",Mukta,serif;color:var(--glow)}.case .t{padding:13px 12px 11px 0;font-size:17px;line-height:1.35;color:var(--soft)}.case .t b{display:block;font:400 24px/1.28 "Rozha One",Mukta,serif;color:#fff}
+.lit h2{font-size:32px}.lit p{font-weight:600}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="avatar"><div class="avatar-inner" id="avatar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </div></div>
-      <h1 id="name">ख़ामोश फ़ाइल्स</h1>
-      <p class="handle" id="handle"></p>
-      <p class="tagline" id="tagline"></p>
-      <nav class="socials" id="socials"></nav>
-    </header>
-
-    <a class="quiz-card" href="quiz/">
-      <svg viewBox="0 0 48 60" aria-hidden="true"><rect width="48" height="60" fill="#0A1226"/><rect x="4" y="4" width="40" height="56" fill="#FFC94D"/><path d="M24 4V60M4 24H44" stroke="#0A1226" stroke-width="2.5"/><path d="M11 60C11 46 17 42 21 40C18 37 16.500 34 17 30C18 25 21 23 24 23C28 23 31 26 31 31C31 34 30 37 27.500 40C32 42 37 46 37 60Z" fill="#0A1226"/></svg>
-      <span><b>क्विज़ खेलो</b>जीतो और अगली कहानी के किरदार बनो</span>
-    </a>
-
-    <div id="featuredWrap"></div>
-
-    <div class="section-head" id="listHead" hidden>
-      <h2>सभी एपिसोड</h2><span class="count" id="count"></span>
-    </div>
-    <main class="list" id="list">
-      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-    </main>
-
-    <footer id="footer"></footer>
-  </div>
-
-  <script>
-    const ICON = {
-      play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg>',
-      yt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
-      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>',
-      chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
-    };
-
-    // YouTube लिंक से वीडियो ID (watch, shorts, youtu.be, embed, live — सब चलेंगे)
-    function getVideoId(url) {
-      try {
-        const u = new URL(url);
-        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1).split("/")[0];
-        if (u.searchParams.get("v")) return u.searchParams.get("v");
-        const parts = u.pathname.split("/").filter(Boolean);
-        const i = parts.findIndex(p => ["shorts", "embed", "live", "v"].includes(p));
-        if (i !== -1 && parts[i + 1]) return parts[i + 1];
-      } catch (e) {}
-      return null;
-    }
-
-    function esc(s) {
-      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    function thumbImg(id, title, quality) {
-      if (!id) return "";
-      // maxres न मिले तो hqdefault पर fallback
-      const src = `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
-      return `<img loading="lazy" alt="${esc(title)}" src="${src}"
-                onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}">`;
-    }
-
-    async function load() {
-      const list = document.getElementById("list");
-      try {
-        const res = await fetch("links.json?v=" + Date.now(), { cache: "no-store" });
-        const data = await res.json();
-
-        if (data.name) { document.getElementById("name").textContent = data.name; document.title = data.name; }
-        if (data.handle) document.getElementById("handle").textContent = data.handle;
-        if (data.tagline) document.getElementById("tagline").textContent = data.tagline;
-        if (data.avatar) {
-          const av = document.getElementById("avatar"), fallback = av.innerHTML;
-          av.innerHTML = `<img src="${esc(data.avatar)}" alt="${esc(data.name)}">`;
-          av.querySelector("img").onerror = () => { av.innerHTML = fallback; }; // logo न मिले तो आइकन
-        }
-
-        const socials = [];
-        if (data.channel) socials.push(`<a class="btn primary" href="${esc(data.channel)}" target="_blank" rel="noopener">${ICON.yt}<span>Subscribe</span></a>`);
-        if (data.instagram) socials.push(`<a class="btn" href="${esc(data.instagram)}" target="_blank" rel="noopener">${ICON.ig}<span>Instagram</span></a>`);
-        document.getElementById("socials").innerHTML = socials.join("");
-
-        const videos = (data.videos || []).filter(v => v && v.url).slice().reverse(); // नया सबसे ऊपर
-        list.innerHTML = "";
-        if (!videos.length) { list.innerHTML = `<p class="msg">जल्द ही नए एपिसोड आ रहे हैं…</p>`; return; }
-
-        // सबसे नया वीडियो — बड़ा कार्ड
-        const [latest, ...rest] = videos;
-        const lid = getVideoId(latest.url);
-        document.getElementById("featuredWrap").innerHTML = `
-          <div class="section-head"><h2>नया एपिसोड</h2></div>
-          <a class="featured" href="${esc(latest.url)}" target="_blank" rel="noopener">
-            <div class="media">
-              ${thumbImg(lid, latest.title, "maxresdefault")}
-              <span class="badge">New</span>
-              <span class="play-lg">${ICON.play}</span>
-            </div>
-            <div class="body"><div class="title">${esc(latest.title || "नया एपिसोड देखें")}</div></div>
-          </a>`;
-
-        // बाकी सारे वीडियो
-        if (rest.length) {
-          document.getElementById("listHead").hidden = false;
-          document.getElementById("count").textContent = rest.length + " वीडियो";
-          list.innerHTML = rest.map(v => {
-            const id = getVideoId(v.url);
-            return `
-              <a class="item" href="${esc(v.url)}" target="_blank" rel="noopener">
-                <div class="thumb">${thumbImg(id, v.title, "mqdefault")}<span class="play-sm">${ICON.play}</span></div>
-                <div class="text">
-                  <div class="title">${esc(v.title || "वीडियो देखें")}</div>
-                  <div class="meta">${ICON.yt}<span>YouTube पर देखें</span></div>
-                </div>
-                <span class="chev">${ICON.chev}</span>
-              </a>`;
-          }).join("");
-        }
-
-        document.getElementById("footer").innerHTML =
-          `© ${new Date().getFullYear()} ${esc(data.name || "")}` +
-          (data.channel ? ` · <a href="${esc(data.channel)}" target="_blank" rel="noopener">YouTube</a>` : "");
-      } catch (e) {
-        list.innerHTML = `<p class="msg">लिंक लोड नहीं हो पाए। links.json चेक करो।</p>`;
-      }
-    }
-    load();
-
-    // ---- Instagram/Facebook के अंदर वाले browser से सीधा YouTube app खोलो ----
-    const UA = navigator.userAgent || "";
-    const IS_ANDROID = /Android/i.test(UA);
-    const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
-    function appTarget(href) {
-      let u;
-      try { u = new URL(href, location.href); } catch (e) { return null; }
-      const host = u.hostname.replace(/^www\.|^m\./, "");
-      const rest = u.host + u.pathname + u.search;
-      if (host === "youtube.com" || host === "youtu.be") {
-        return {
-          android: `intent://${rest}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(u.href)};end`,
-          ios: `youtube://${rest}`,
-          web: u.href
-        };
-      }
-      if (host === "instagram.com") {
-        const user = u.pathname.split("/").filter(Boolean)[0];
-        return {
-          android: `intent://${rest}#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=${encodeURIComponent(u.href)};end`,
-          ios: user ? `instagram://user?username=${encodeURIComponent(user)}` : null,
-          web: u.href
-        };
-      }
-      return null;
-    }
-
-    document.addEventListener("click", (ev) => {
-      if (!IS_ANDROID && !IS_IOS) return; // desktop पर normal link
-      const a = ev.target.closest("a[href]");
-      if (!a) return;
-      const t = appTarget(a.getAttribute("href"));
-      if (!t) return;
-      ev.preventDefault();
-      if (IS_ANDROID) { location.href = t.android; return; }
-      if (!t.ios) { location.href = t.web; return; }
-      // iOS: app खोलने की कोशिश, app न हो तो वेब लिंक
-      let left = false;
-      const onHide = () => { left = true; };
-      document.addEventListener("visibilitychange", onHide, { once: true });
-      window.addEventListener("pagehide", onHide, { once: true });
-      location.href = t.ios;
-      setTimeout(() => { if (!left && !document.hidden) location.href = t.web; }, 1500);
-    });
-  </script>
+<div id="gate" hidden>
+  <svg class="key" aria-hidden="true" viewBox="60 70 270 430"><circle cx="195" cy="210" r="128" fill="#FFC94D"/><path d="M137 290L105 486H285L253 290Z" fill="#FFC94D"/><path d="M112 486C114 402 146 376 172 366L175 342C150 324 144 296 147 268C150 226 172 208 196 208C222 208 243 228 243 268C245 298 237 324 215 342L218 366C246 376 276 402 278 486Z" fill="#0A1226"/><path d="M105 486H285" stroke="#E0223A" stroke-width="5"/></svg>
+  <h1 lang="hi">ख़ामोश फ़ाइल्स</h1><p class="soft" id="gt"></p>
+  <button class="btn" id="enter"></button>
+  <div class="snd"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC94D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500Z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span id="gs"></span></div>
+  <button class="quiet" id="quiet"></button>
+</div>
+<main id="app"></main>
+<script src="quiz/config.js"></script>
+<script src="kf.js?v=1"></script>
+<script>
+'use strict';
+const T = {
+  hi: { tag: 'हर कहानी में एक राज़ छुपा है', enter: 'फ़ाइल खोलो', snd: 'स्वागत की आवाज़ बजेगी', quiet: 'बिना आवाज़ के खोलो', isNew: 'नई कहानी', watch: 'पूरी कहानी देखो', on: 'क्विज़ चालू है', soon: 'क्विज़',
+    q: 'अगली कहानी में आपका नाम?', qon: (n) => `भाग ${n} के 5 सवाल खुल गए हैं। जीतो और किरदार बनो।`, qoff: 'नया क्विज़ नई कहानी के साथ खुलेगा। जीतो और किरदार बनो।', play: 'क्विज़ खेलो', see: 'क्विज़ पेज देखो',
+    chars: 'ये क्विज़ जीतकर किरदार बने', old: 'पुरानी केस फ़ाइलें', kase: 'केस', fail: 'पेज नहीं खुला। इंटरनेट देखो और फिर से कोशिश करो।', note: 'हम सिर्फ़ यह गिनते हैं कि कितने लोग आए और क्या खोला, ताकि साइट बेहतर बने।', other: 'EN', otherL: 'Change language to English' },
+  en: { tag: 'Every story hides a secret', enter: 'Open the file', snd: 'A welcome voice will play', quiet: 'Open without sound', isNew: 'New story', watch: 'Watch the full story', on: 'The quiz is open', soon: 'Quiz',
+    q: 'Your name in the next story?', qon: (n) => `5 questions from Part ${n} are open. Win and become a character.`, qoff: 'A new quiz opens with the new story. Win and become a character.', play: 'Play the quiz', see: 'See the quiz page',
+    chars: 'They won the quiz and became characters', old: 'Old case files', kase: 'Case', fail: 'The page did not open. Check your internet and try again.', note: 'We only count how many people came and what they opened, to make the site better.', other: 'हिंदी', otherL: 'भाषा हिंदी करें' }
+};
+let lang = store.get('lang') === 'en' ? 'en' : 'hi', data = null, quiz = null, failed = false;
+const vid = (url) => { try { const u = new URL(url); return u.hostname.includes('youtu.be') ? u.pathname.slice(1).split('/')[0] : u.searchParams.get('v') || (u.pathname.match(/\/(?:shorts|embed|live|v)\/([^/]+)/) || [])[1] || ''; } catch (e) { return ''; } };
+const ytImg = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+function gateText() { const t = T[lang]; gt.textContent = t.tag; enter.textContent = t.enter; gs.textContent = t.snd; quiet.textContent = t.quiet; }
+function draw() {
+  const t = T[lang], app = document.getElementById('app'); document.documentElement.lang = lang;
+  const top = `<div class="bar"><img src="logo.png?v=2" alt=""><a class="brand" lang="hi" href="./">ख़ामोश फ़ाइल्स</a><button class="lang" id="lang" aria-label="${t.otherL}">${t.other}</button></div>`;
+  if (!data) { app.innerHTML = top + (failed ? `<p>${t.fail}</p>` : ''); return; }
+  const vs = (data.videos || []).filter((v) => v && v.url).slice().reverse(), [n, ...old] = vs;
+  const name = (v) => (lang === 'en' && v.name_en) || v.name || v.title, line = (v) => (lang === 'en' && v.line_en) || v.line || '';
+  app.innerHTML = top + (n ? `<div class="hero"><img src="${esc(n.image || ytImg(vid(n.url)))}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(vid(n.url))}/hqdefault.jpg'"><span>${t.isNew}</span></div>
+    <h1>${esc(line(n) || name(n))}</h1><a class="btn" href="${esc(n.url)}" data-v="${esc(n.name || n.title)}" target="_blank" rel="noopener">${t.watch}</a>` : '') +
+    `<div class="wrap" style="margin-top:12px"><div class="tab lit">${quiz && quiz.open ? t.on : t.soon}</div><div class="folder lit" style="gap:6px"><h2>${t.q}</h2><p>${quiz && quiz.open ? t.qon(quiz.parts_out || 1) : t.qoff}</p><a class="btn dark" style="margin-top:8px" href="quiz/">${quiz && quiz.open ? t.play : t.see}</a></div></div>` +
+    ((data.characters || []).length ? `<section><h2>${t.chars}</h2><div class="faces">${data.characters.slice(0, 3).map((c) => `<div><img src="${esc(c.image)}" alt=""><b>${esc((lang === 'en' && c.name_en) || c.name)}</b>${esc((lang === 'en' && c.role_en) || c.role)}</div>`).join('')}</div></section>` : '') +
+    (old.length ? `<section style="gap:12px"><h2>${t.old}</h2>${old.map((v) => `<a class="case" href="${esc(v.url)}" data-v="${esc(v.name || v.title)}" target="_blank" rel="noopener"><span class="n">${t.kase}<b>${esc(v.case || '?')}</b></span><span class="t"><b>${esc(name(v))}</b>${esc(line(v))}</span></a>`).join('')}</section>` : '') +
+    `<div class="two" style="margin-top:12px">${data.channel ? `<a class="btn red" href="${esc(data.channel)}" target="_blank" rel="noopener">YouTube</a>` : ''}${data.instagram ? `<a class="btn blue" href="${esc(data.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}</div><p class="foot">${t.note}</p>`;
+}
+document.addEventListener('click', (e) => { if (!e.target.closest('#lang')) return; lang = lang === 'hi' ? 'en' : 'hi'; store.set('lang', lang); draw(); gateText(); document.getElementById('lang').focus(); });
+const gate = document.getElementById('gate'), voice = new Audio(); voice.preload = 'none'; voice.src = 'welcome.mp3?v=1';
+function leaveGate(sound) {
+  if (sound) voice.play().catch(() => {});
+  store.set('seen', '1'); track('enter', sound ? 'With the voice' : 'Without the voice'); place = 'Home page';
+  document.getElementById('app').inert = false; gate.classList.add('go'); setTimeout(() => { gate.hidden = true; }, 650);
+}
+if (!store.get('seen')) { gate.hidden = false; document.getElementById('app').inert = true; place = 'Welcome screen'; voice.preload = 'auto'; } else place = 'Home page';
+document.getElementById('enter').onclick = () => leaveGate(true);
+document.getElementById('quiet').onclick = () => leaveGate(false);
+document.addEventListener('visibilitychange', () => { if (document.hidden) voice.pause(); });
+gateText(); draw();
+{ const s = source(); if (s) track('open', s); }
+fetch('links.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((d) => { data = d; draw(); }).catch(() => { failed = true; draw(); });
+call('quiz_state', {}).then((q) => { quiz = q; draw(); }).catch(() => {});
+</script>
 </body>
 </html>
