@@ -26,6 +26,7 @@ async function call(fn, args) {
 // No name or address is sent, only a random number that this browser made for itself.
 function track(kind, info) { try { rpc('site_event', { p_device: device, p_kind: kind, p_info: info || null }, true).catch(() => {}); } catch (e) {} }
 const UA = navigator.userAgent || '';
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB/i.test(UA);
 const IS_ANDROID = /Android/i.test(UA), IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function source() {
   let h = ''; try { h = new URL(document.referrer).hostname; } catch (e) {}
@@ -42,7 +43,8 @@ document.addEventListener('click', (ev) => {
   let u; try { u = new URL(a.href); } catch (e) { return; }
   const host = u.hostname.replace(/^www\.|^m\./, ''), yt = host === 'youtube.com' || host === 'youtu.be', ig = host === 'instagram.com';
   if (yt) track('video', a.dataset.v || 'YouTube channel');
-  if ((!yt && !ig) || (!IS_ANDROID && !IS_IOS)) return;
+  // Only Instagram's and Facebook's own browsers need help to open an app. Chrome, Brave and Safari do it from the plain link.
+  if ((!yt && !ig) || !IN_APP || (!IS_ANDROID && !IS_IOS)) return;
   ev.preventDefault();
   const rest = u.host + u.pathname + u.search;
   if (IS_ANDROID) { location.href = `intent://${rest}#Intent;scheme=https;package=${yt ? 'com.google.android.youtube' : 'com.instagram.android'};S.browser_fallback_url=${encodeURIComponent(u.href)};end`; return; }
