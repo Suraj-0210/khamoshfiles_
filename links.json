@@ -41,6 +41,39 @@
       "name_en": "Today's Date",
       "line_en": "He found his own death certificate, dated today",
       "case": "21"
+    },
+    {
+      "title": "कोर्ट मैरिज करने गए… पता चला शादी 3 साल पहले हो चुकी है! | दूसरी बार",
+      "url": "https://www.youtube.com/watch?v=xMH_G3EFNcI",
+      "image": "img/ep22.jpg",
+      "name": "दूसरी बार",
+      "line": "शादी करने गए, पता चला शादी तो 3 साल पहले हो चुकी है",
+      "name_en": "The Second Time",
+      "line_en": "They went to get married, and learned they already were, 3 years ago",
+      "case": "22"
+    }
+  ],
+  "characters": [
+    {
+      "name": "अभिजीत",
+      "name_en": "Abhijith",
+      "role": "दूल्हा",
+      "role_en": "The groom",
+      "image": "img/abhijeet.jpg"
+    },
+    {
+      "name": "अमानत",
+      "name_en": "Amanat",
+      "role": "सबसे अच्छा दोस्त",
+      "role_en": "The best friend",
+      "image": "img/amanat.jpg"
+    },
+    {
+      "name": "हैरी",
+      "name_en": "Harry",
+      "role": "क्लर्क",
+      "role_en": "The clerk",
+      "image": "img/harry.jpg"
     }
   ]
 }
