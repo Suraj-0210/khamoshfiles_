@@ -73,12 +73,12 @@ async function stats() {
 }
 const clock = (t) => new Date(t).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
 const hour = (h) => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
-const DID = { open: (i) => ['Opened the site', i], enter: (i) => ['Tapped “Open the file”', i], quiz: () => ['Opened the quiz page'], start: (i) => ['Started ' + (i || 'the quiz')], question: (i) => ['Answered ' + (i || 'a question')], done: (i) => ['Finished ' + (i || 'the quiz')], video: (i) => ['Tapped YouTube: ' + (i || 'link')], leave: (i) => ['Left from: ' + (i || 'the site')] };
+const DID = { open: (i) => ['Opened the site', i], enter: (i) => ['Tapped “Open the file”', i], quiz: () => ['Opened the quiz page'], start: (i) => ['Started ' + (i || 'the quiz')], question: (i) => ['Answered ' + (i || 'a question')], named: () => ['Added name and Instagram'], done: (i) => ['Finished ' + (i || 'the quiz')], video: (i) => ['Tapped YouTube: ' + (i || 'link')], leave: (i) => ['Left from: ' + (i || 'the site')] };
 const pick = (list, cur, key) => `<div class="line">${list.map(([v, t]) => `<button data-k="${key}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${t}</button>`).join('')}</div>`;
 const range = () => pick([[1, 'Today'], [7, '7 days'], [30, '30 days']], days, 'days');
 function todayTab() {
   if (!st) return '<p class="soft">Visitor numbers could not load. Tap Refresh.</p>';
-  const s = st.steps, base = Math.max(1, s.open), rows = [['Opened the site', s.open], ['Opened the quiz page', s.quiz], ['Started the quiz', s.start], ['Finished 5 questions', s.done]];
+  const s = st.steps, base = Math.max(1, s.open), rows = [['Opened the site', s.open], ['Opened the quiz page', s.quiz], ['Started the quiz', s.start], ['Finished 5 questions', s.done], ['Added their name', s.named]];
   let drop = null; rows.forEach((r, i) => { if (i) { const n = rows[i - 1][1] - r[1]; if (n > 0 && (!drop || n > drop[0])) drop = [n, rows[i - 1][0], r[0]]; } });
   const hs = Array.from({ length: 24 }, (_, i) => +(st.hours[i] || 0)), hi = Math.max(...hs), at = hs.indexOf(hi);
   return `${range()}<div class="nums"><div><b>${s.open}</b>people opened the site</div><div><b>${st.now}</b>active in the last 5 minutes</div><div><b>${s.video}</b>tapped a YouTube link</div><div><b>${s.done}</b>finished a quiz part</div></div>
@@ -90,7 +90,7 @@ function visitorsTab() {
   if (!st) return '<p class="soft">Visitors could not load. Tap Refresh.</p>';
   const has = (p, k) => p.steps.some((x) => x.kind === k), midway = (p) => p.steps.map((x) => x.kind).lastIndexOf('start') > p.steps.map((x) => x.kind).lastIndexOf('done');
   const list = st.people.filter((p) => filter === 'mid' ? midway(p) : filter === 'yt' ? has(p, 'video') : filter === 'play' ? has(p, 'done') : true);
-  return `${range()}<p class="soft">Names show only for people who played the quiz. Everyone else is “Visitor”. The newest 60 are listed.</p>${pick([['all', 'All'], ['play', 'Played'], ['mid', 'Left midway'], ['yt', 'YouTube taps']], filter, 'filter')}
+  return `${range()}<p class="soft">Names show only for people who added one after the quiz. Everyone else is “Visitor”. The newest 60 are listed.</p>${pick([['all', 'All'], ['play', 'Played'], ['mid', 'Left midway'], ['yt', 'YouTube taps']], filter, 'filter')}
     ${list.length ? list.map((p) => { const l = p.steps[p.steps.length - 1], m = midway(p); return `<div class="vis"><div class="h"><b>${esc(p.player ? p.player.name : p.visitor)}</b>${p.player ? `<a href="https://www.instagram.com/${encodeURIComponent(p.player.insta)}/" target="_blank" rel="noopener">@${esc(p.player.insta)}</a>` : ''}</div>
       ${p.steps.map((x) => { const [a, b] = (DID[x.kind] || ((i) => [x.kind, i]))(x.info); return `<div class="e"><span>${clock(x.at)}</span><span>${esc(a)}${b ? ` <span class="soft">(${esc(b)})</span>` : ''}</span></div>`; }).join('')}
       <span class="end ${m ? 'bad' : ''}">${m ? 'Left the quiz midway' : has(p, 'done') ? 'Finished a part' : has(p, 'video') ? 'Went to YouTube' : l.kind === 'leave' ? esc(DID.leave(l.info)[0]) : 'Was just here'}</span></div>`; }).join('') : '<p>Nobody here yet.</p>'}`;

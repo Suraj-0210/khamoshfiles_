@@ -32,6 +32,8 @@ b.y{color:var(--glow);font-weight:800}
 .seg{display:flex;background:var(--panel);border-radius:12px;padding:4px}.seg button{flex:1;min-height:48px;border:0;border-radius:9px;background:none;color:#fff;font-weight:700;font-size:19px}.seg [aria-pressed=true]{background:var(--glow);color:var(--night)}
 .badge{display:inline-block;background:var(--glow);color:var(--night);border-radius:6px;padding:1px 10px;font-size:16px;font-weight:700;margin-left:8px}
 .bottom{margin-top:auto}
+.card.short img,.card.short .url{display:none}.card.short{padding-bottom:18px}.wrap .folder,div>.folder{border-radius:0 14px 14px 14px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:13px;font-size:20px;line-height:1.4}.rules li{counter-increment:r;display:flex;gap:13px}.rules li::before{content:counter(r);width:32px;height:32px;flex:none;border-radius:50%;background:var(--panel2);color:var(--glow);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
 </style>
 </head>
 <body>
@@ -44,9 +46,9 @@ const SEC = 15;
 const COPY = {
   hi: {
     kase: 'केस', head: 'अगली कहानी में आपका नाम', part: 'भाग', openNow: 'खुला है', soon: 'जल्द आएगा', missed: 'छूट गया',
-    rule: (p) => `भाग ${p} के <b class="y">5 सवाल</b>, हर सवाल के लिए <b class="y">${SEC} सेकंड</b>। मौक़ा <b class="y">सिर्फ़ एक बार</b>, इसलिए पहले वीडियो ध्यान से देखो।`,
-    win: 'सारे भाग मिलाकर सबसे ज़्यादा सही जवाब वाले 3 लोग जीतेंगे। बराबरी हुई तो जो तेज़, वो आगे।',
-    name: 'आपका नाम', insta: 'इंस्टाग्राम नाम', instaNote: 'यह साइट पर किसी को नहीं दिखेगा।', consent: 'मेरा नाम कहानी में ले सकते हो, विलेन का भी',
+    rulesH: 'पहले नियम पढ़ लो', rules: (p) => [`भाग ${p} के <b class="y">5 सवाल</b> आएँगे।`, `हर सवाल के लिए <b class="y">${SEC} सेकंड</b> मिलेंगे।`, `हर भाग <b class="y">सिर्फ़ एक बार</b> खेल सकते हो, इसलिए पहले वीडियो ध्यान से देखो।`, `चारों भाग मिलाकर 20 सवाल। सबसे ज़्यादा सही वाले <b class="y">3 लोग</b> अगली कहानी के किरदार बनेंगे।`, 'बराबरी हुई तो जो तेज़, वो आगे।'],
+    name: 'आपका नाम', insta: 'इंस्टाग्राम नाम', instaNote: 'यह साइट पर किसी को नहीं दिखेगा। जीतने पर हम यहीं आपको मैसेज करेंगे।', consent: 'मेरा नाम लीडरबोर्ड पर दिखा सकते हो, और जीतने पर कहानी में ले सकते हो, विलेन का भी',
+    claimH: 'अब अपना नाम जोड़ो', claimP: 'नाम जोड़ोगे, तभी आप लीडरबोर्ड में आओगे और जीत सकोगे।', claim: 'नाम जोड़ो', saving: 'जोड़ रहे हैं…', added: 'आपका नाम जुड़ गया',
     start: (p) => `भाग ${p} शुरू करो`, starting: 'रुको…', lb: 'लीडरबोर्ड देखो', waitH: 'आपने खेल लिया', wait: (p) => `भाग ${p} के सवाल वीडियो के साथ आएँगे। तब वापस आना।`, allDone: 'आपने सारे भाग खेल लिए। क्विज़ बंद होने पर यहीं विनर दिखेंगे।',
     question: 'सवाल', sec: 'सेकंड', next: 'आगे बढ़ो', send: 'जवाब भेजो', sending: 'भेज रहे हैं…', got: (n) => n ? `मैंने ${n} सुराग़ पकड़े। आप कितने पकड़ोगे?` : 'इस बार सुराग़ छूट गए। आप पकड़ पाओगे?',
     share: 'स्टोरी पर डालो', shareSaved: 'फ़ोटो सेव हो गई। अब इसे स्टोरी पर डालो।', shareHold: 'फ़ोटो को दबाकर रखो और सेव करो। फिर स्टोरी पर डालो।', total: (n, m) => `अब तक ${m} में से ${n} सही`, rank: (r) => `आप अभी ${r} नंबर पर हो`, noRank: 'लीडरबोर्ड में आने के लिए कम से कम 1 सही चाहिए।',
@@ -55,14 +57,14 @@ const COPY = {
     none: 'अभी कोई नहीं। पहला नाम आपका हो सकता है!', allNote: 'कौन कितनी बार टॉप 3 में आया।', allNone: 'पहले विनर इस कहानी के बाद यहाँ आएँगे।', badge: 'जासूस', badgeNote: '3 बार टॉप 3 में आओ और जासूस बनो।', times: (n) => `${n} बार`,
     home: 'वापस जाओ', video: 'वीडियो देखो', winner: 'विनर हैं? फ़ॉर्म भरिए', closed: 'क्विज़ अभी बंद है', closedNote: 'नई कहानी के साथ नया क्विज़ आएगा। तब तक वीडियो देखो।',
     loading: 'खुल रहा है…', retry: 'फिर से कोशिश करो', offline: 'इंटरनेट नहीं चल रहा। फिर से कोशिश करो।',
-    e: { bad_name: 'अपना नाम लिखो (2 से 24 अक्षर)।', bad_insta: 'सही इंस्टाग्राम नाम लिखो, जैसे @khamoshfiles_', no_consent: 'खेलने के लिए ऊपर वाले डिब्बे पर टिक करो।',
-      slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'समय निकल गया, इसलिए यह भाग गिना नहीं गया।', played: 'इस फ़ोन या इंस्टाग्राम नाम से यह भाग खेला जा चुका है।', not_yet: 'यह भाग अभी नहीं खुला।' }
+    e: { bad_name: 'अपना नाम लिखो (2 से 24 अक्षर)।', bad_insta: 'सही इंस्टाग्राम नाम लिखो, जैसे @khamoshfiles_', no_consent: 'नाम जोड़ने के लिए ऊपर वाले डिब्बे पर टिक करो।',
+      slow_down: 'थोड़ा रुको, एक मिनट बाद खेलो।', closed: 'क्विज़ बंद हो गया है।', too_late: 'समय निकल गया, इसलिए यह भाग गिना नहीं गया।', played: 'इस फ़ोन से यह भाग खेला जा चुका है।', insta_played: 'इस इंस्टाग्राम नाम से यह भाग पहले ही खेला जा चुका है। अपना नाम देखकर लिखो।', play_first: 'पहले क्विज़ खेलो, फिर नाम जोड़ो।', not_yet: 'यह भाग अभी नहीं खुला।' }
   },
   en: {
     kase: 'Case', head: 'Your name in the next story', part: 'Part', openNow: 'Open', soon: 'Coming', missed: 'Missed',
-    rule: (p) => `<b class="y">5 questions</b> from Part ${p}, <b class="y">${SEC} seconds</b> each. You get <b class="y">one try only</b>, so watch the video carefully first.`,
-    win: 'The 3 people with the most correct answers across all parts win. If tied, the faster one is ahead.',
-    name: 'Your name', insta: 'Instagram name', instaNote: 'This is not shown on the site.', consent: 'You can use my name in the story, even for the villain',
+    rulesH: 'Read the rules first', rules: (p) => [`You get <b class="y">5 questions</b> from Part ${p}.`, `You have <b class="y">${SEC} seconds</b> for each one.`, `You can play each part <b class="y">only once</b>, so watch the video carefully first.`, `There are 20 questions across 4 parts. The <b class="y">3 people</b> with the most correct answers become characters in the next story.`, 'If tied, the faster one is ahead.'],
+    name: 'Your name', insta: 'Instagram name', instaNote: 'This is not shown on the site. If you win, we message you there.', consent: 'You can show my name on the leaderboard and, if I win, use it in the story, even for the villain',
+    claimH: 'Now add your name', claimP: 'Only people who add a name are on the leaderboard and can win.', claim: 'Add my name', saving: 'Adding…', added: 'Your name is added',
     start: (p) => `Start Part ${p}`, starting: 'Wait…', lb: 'See the leaderboard', waitH: 'You have played', wait: (p) => `Questions from Part ${p} come with its video. Come back then.`, allDone: 'You have played every part. The winners appear here when the quiz closes.',
     question: 'Question', sec: 'sec', next: 'Next', send: 'Send answers', sending: 'Sending…', got: (n) => n ? `I caught ${n} clue${n > 1 ? 's' : ''}. How many can you catch?` : 'The clues got away this time. Can you catch them?',
     share: 'Share to your story', shareSaved: 'The picture is saved. Now add it to your story.', shareHold: 'Press and hold the picture to save it, then add it to your story.', total: (n, m) => `${n} of ${m} correct so far`, rank: (r) => `You are number ${r} right now`, noRank: 'You need at least 1 correct answer to reach the leaderboard.',
@@ -71,8 +73,8 @@ const COPY = {
     none: 'Nobody yet. The first name could be yours!', allNote: 'How many times each player reached the top 3.', allNone: 'The first winners appear here after this story.', badge: 'Detective', badgeNote: 'Reach the top 3 three times to become a Detective.', times: (n) => `${n}×`,
     home: 'Go back', video: 'Watch the video', winner: 'Are you a winner? Fill the form', closed: 'The quiz is closed right now', closedNote: 'A new quiz comes with the new story. Watch the videos until then.',
     loading: 'Opening…', retry: 'Try again', offline: 'No internet connection. Try again.',
-    e: { bad_name: 'Enter your name (2 to 24 letters).', bad_insta: 'Enter a valid Instagram name, like @khamoshfiles_', no_consent: 'Tick the box above to play.',
-      slow_down: 'Wait a minute, then play again.', closed: 'The quiz has closed.', too_late: 'Time ran out, so this part was not counted.', played: 'This part was already played from this phone or Instagram name.', not_yet: 'This part is not open yet.' }
+    e: { bad_name: 'Enter your name (2 to 24 letters).', bad_insta: 'Enter a valid Instagram name, like @khamoshfiles_', no_consent: 'Tick the box above to add your name.',
+      slow_down: 'Wait a minute, then play again.', closed: 'The quiz has closed.', too_late: 'Time ran out, so this part was not counted.', played: 'This part was already played from this phone.', insta_played: 'This Instagram name has already played this part. Check the name you typed.', play_first: 'Play the quiz first, then add your name.', not_yet: 'This part is not open yet.' }
   }
 };
 const S = { lang: store.get('lang') === 'en' ? 'en' : 'hi', view: 'loading', state: null, tab: 'ep', busy: false, err: '', note: '',
@@ -89,20 +91,21 @@ const errLine = () => `<p class="err" role="alert">${S.err ? msg(S.err) : ''}</p
 const chips = () => `<div class="parts">${Array.from({ length: S.state.parts }, (_, i) => { const p = i + 1, m = minePart(p), on = p <= S.state.parts_out, t = L();
   return `<div class="${m ? 'done' : on ? 'on' : ''}"><b>${t.part} ${p}</b>${m ? (m.score === null ? t.missed : m.score + ' / 5') : on ? t.openNow : t.soon}</div>`; }).join('')}</div>`;
 
+const claimForm = () => { const t = L(), f = S.form; return `<form class="folder" data-form novalidate><h2>${t.claimH}</h2><p>${t.claimP}</p>
+    <label class="field">${t.name}<input name="name" autocomplete="given-name" maxlength="24" value="${esc(f.name)}"></label>
+    <div class="stack" style="gap:6px"><label class="field">${t.insta}<input name="insta" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@" maxlength="80" value="${esc(f.insta)}" aria-describedby="in"></label><span class="soft" id="in" style="font-size:16px">${t.instaNote}</span></div>
+    <label class="check"><input type="checkbox" name="consent" ${f.consent ? 'checked' : ''}><span>${t.consent}</span></label>${errLine()}<button class="btn" ${S.busy ? 'disabled' : ''}>${S.busy ? t.saving : t.claim}</button></form>`; };
+
 const VIEWS = {
   loading: () => top_() + `<p role="status">${L().loading}</p>`,
   error: () => top_() + `<h1 tabindex="-1">${L().offline}</h1><button class="btn" data-do="load">${L().retry}</button>`,
   home() {
     const t = L(), st = S.state, ep = st.episode;
     if (!st.open) return top_() + `<div class="wrap">${ep ? `<div class="tab">${title(ep)}</div>` : ''}<div class="folder"><h1 tabindex="-1">${t.closed}</h1><p>${t.closedNote}</p><a class="btn" href="../">${t.video}</a><a class="btn line" href="../winner/">${t.winner}</a></div></div>` + (ep ? `<button class="btn line" data-do="board">${t.lb}</button>` : '');
-    const p = nextPart(), f = S.form;
-    const body = p ? `<form class="folder" data-form novalidate><p>${t.rule(p)}</p>
-        <label class="field">${t.name}<input name="name" autocomplete="given-name" maxlength="24" value="${esc(f.name)}"></label>
-        <div class="stack" style="gap:6px"><label class="field">${t.insta}<input name="insta" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@" maxlength="80" value="${esc(f.insta)}" aria-describedby="in"></label><span class="soft" id="in" style="font-size:16px">${t.instaNote}</span></div>
-        <label class="check"><input type="checkbox" name="consent" ${f.consent ? 'checked' : ''}><span>${t.consent}</span></label>
-        ${errLine()}<button class="btn" style="font-size:26px" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.start(p)}</button></form>`
+    const p = nextPart(), needName = st.mine.some((m) => m.score !== null) && !st.claimed;
+    const body = needName ? claimForm() : p ? `<div class="folder"><h2>${t.rulesH}</h2><ol class="rules">${t.rules(p).map((x) => `<li><span>${x}</span></li>`).join('')}</ol>${errLine()}<button class="btn" style="font-size:26px" data-do="start" ${S.busy ? 'disabled' : ''}>${S.busy ? t.starting : t.start(p)}</button></div>`
       : `<div class="folder"><h2>${t.waitH}</h2>${st.me ? `<p><b class="y">${t.total(st.me.score, max())}</b><br>${t.rank(st.me.rank)}</p>` : ''}<p>${st.parts_out < st.parts ? t.wait(st.parts_out + 1) : t.allDone}</p>${errLine()}<a class="btn" href="../">${t.video}</a></div>`;
-    return top_() + `<h1 tabindex="-1">${t.head}</h1>${chips()}<div class="wrap"><div class="tab">${title(ep)}</div>${body}</div><button class="btn line" data-do="board">${t.lb}</button><p class="soft small">${t.win}</p><p style="text-align:center"><a href="../winner/" style="color:var(--glow);display:inline-block;padding:8px">${t.winner}</a></p>`;
+    return top_() + `<h1 tabindex="-1">${t.head}</h1>${chips()}<div class="wrap"><div class="tab">${title(ep)}</div>${body}</div><button class="btn line" data-do="board">${t.lb}</button><p style="text-align:center"><a href="../winner/" style="color:var(--glow);display:inline-block;padding:8px">${t.winner}</a></p>`;
   },
   quiz() {
     const t = L(), z = S.quiz, q = z.questions[z.i], last = z.i === 4;
@@ -112,10 +115,10 @@ const VIEWS = {
   },
   result() {
     const t = L(), r = S.result, st = S.state, np = nextPart(), after = np ? t.moreNow(np) : st.parts_out < st.parts ? t.more(st.parts_out + 1) : t.last;
-    return top_() + `<div class="card in"><b>${title(st.episode)}, ${t.part} ${r.part}</b><span class="big serif">${r.score} / 5</span><h1 tabindex="-1">${t.got(r.score)}</h1><img src="../img/siya.jpg" alt=""><span class="url">khamoshfiles.in</span></div>
-      <button class="btn" data-do="share">${t.share}</button><p class="soft" role="status" id="note">${esc(S.note)}</p><div id="shot"></div>
-      <div class="box"><b style="font-size:21px">${r.rank ? t.rank(r.rank) : t.noRank}</b><br>${r.rank ? `<span class="soft">${t.total(r.total, max())}${S.lang === 'hi' ? '।' : '.'} </span>` : ''}<span class="soft">${after}</span></div>
-      ${np ? `<button class="btn" data-do="again">${t.start(np)}</button>` : ''}<button class="btn line" data-do="board">${t.lb}</button>`;
+    const card = `<div class="card in"><b>${title(st.episode)}, ${t.part} ${r.part}</b><span class="big serif">${r.score} / 5</span><h1 tabindex="-1">${t.got(r.score)}</h1><img src="../img/siya.jpg" alt=""><span class="url">khamoshfiles.in</span></div>`;
+    if (!st.claimed) return top_() + card.replace('class="card in"', 'class="card in short"') + `<div>${claimForm()}</div>`;
+    return top_() + card + `<div class="box">${S.fresh ? `<b class="y">✓ ${t.added}</b><br>` : ''}<b style="font-size:21px">${st.me ? t.rank(st.me.rank) : t.noRank}</b><br>${st.me ? `<span class="soft">${t.total(st.me.score, max())}${S.lang === 'hi' ? '।' : '.'} </span>` : ''}<span class="soft">${after}</span></div>
+      ${np ? `<button class="btn" data-do="again">${t.start(np)}</button>` : ''}<button class="btn ${np ? 'line' : ''}" data-do="share">${t.share}</button><p class="soft" role="status" id="note" ${S.note ? '' : 'hidden'}>${esc(S.note)}</p><div id="shot" hidden></div><button class="btn line" data-do="board">${t.lb}</button>`;
   },
   board() {
     const t = L(), st = S.state, ep = S.tab === 'ep', top = st.top, m = max();
@@ -144,17 +147,25 @@ async function load(view = 'home') {
 const keep = () => { const z = S.quiz; store.set('run', JSON.stringify({ a: z.attempt, i: z.i, answers: z.answers, at: z.at })); };
 async function start() {
   if (S.busy) return;
-  const f = S.form, bad = f.name.trim().length < 2 ? 'bad_name' : !f.insta.trim().replace(/^@+/, '') ? 'bad_insta' : !f.consent ? 'no_consent' : '';
-  if (bad) { S.err = bad; return draw(); }
   S.busy = true; S.err = ''; draw();
   try {
-    const r = await call('quiz_start', { p_name: f.name, p_insta: f.insta, p_consent: true, p_device: device });
-    store.set('name', f.name.trim()); store.set('insta', f.insta.trim());
+    const r = await call('quiz_start', { p_device: device });
     let run = null; try { run = JSON.parse(store.get('run') || 'null'); } catch (e) {}
     const z = S.quiz = { ...r, i: 0, answers: [0, 0, 0, 0, 0], at: Date.now() - Math.max(0, r.elapsed - 300) };
     if (run && run.a === r.attempt) Object.assign(z, { i: run.i, answers: run.answers, at: run.at });
     keep(); S.busy = false; track('start', `Part ${r.part}`); go('quiz');
   } catch (e) { S.busy = false; if (e.message === 'played') await refresh().catch(() => {}); S.err = e.message; draw(); }
+}
+async function claim() {
+  if (S.busy) return;
+  const f = S.form, bad = f.name.trim().length < 2 ? 'bad_name' : !f.insta.trim().replace(/^@+/, '') ? 'bad_insta' : !f.consent ? 'no_consent' : '';
+  if (bad) { S.err = bad; return draw(); }
+  S.busy = true; S.err = ''; draw();
+  try {
+    await call('quiz_claim', { p_device: device, p_name: f.name, p_insta: f.insta, p_consent: true });
+    store.set('name', f.name.trim()); store.set('insta', f.insta.trim()); track('named');
+  } catch (e) { S.busy = false; if (e.message !== 'claimed') { S.err = e.message; return draw(); } }
+  await refresh().catch(() => {}); S.busy = false; S.fresh = true; go(S.result ? 'result' : 'home');
 }
 function next() {
   const z = S.quiz; if (S.busy) return;
@@ -207,12 +218,12 @@ async function share() {
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   // Instagram's own browser can neither share nor download, so show the picture to press and hold
   document.getElementById('shot').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="" style="display:block;width:100%;border-radius:14px">`;
-  const say = (s) => { S.note = s; document.getElementById('note').textContent = s; };
+  const say = (s) => { S.note = s; const n = document.getElementById('note'); n.hidden = false; n.textContent = s; document.getElementById('shot').hidden = false; };
   if (/Instagram|FBAN|FBAV/i.test(UA) || IS_IOS) return say(t.shareHold);
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'khamosh-files.jpg'; a.click(); say(t.shareSaved);
 }
 app.addEventListener('input', (e) => { const n = e.target.name; if (n === 'consent') S.form.consent = e.target.checked; else if (n === 'name' || n === 'insta') S.form[n] = e.target.value; });
-app.addEventListener('submit', (e) => { e.preventDefault(); start(); });
+app.addEventListener('submit', (e) => { e.preventDefault(); claim(); });
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return;
   const { do: act, v } = b.dataset;
@@ -221,7 +232,7 @@ app.addEventListener('click', (e) => {
   if (act === 'board') { S.tab = 'ep'; load('board'); }
   if (act === 'home') load('home');
   if (act === 'load') load();
-  if (act === 'again') { S.form.consent = true; start(); }
+  if (act === 'again' || act === 'start') { S.fresh = false; start(); }
   if (act === 'pick' && !S.busy && !S.quiz.over) { S.quiz.answers[S.quiz.i] = +v; keep(); app.querySelectorAll('.opt').forEach((o) => o.setAttribute('aria-pressed', o === b)); document.getElementById('next').disabled = false; }
   if (act === 'next') S.quiz.over ? submit() : next();
   if (act === 'share') share();
