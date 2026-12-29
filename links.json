@@ -42,28 +42,5 @@
       "line_en": "He found his own death certificate, dated today",
       "case": "21"
     }
-  ],
-  "characters": [
-    {
-      "name": "अभिजीत",
-      "name_en": "Abhijith",
-      "role": "दूल्हा",
-      "role_en": "The groom",
-      "image": "img/abhijeet.jpg"
-    },
-    {
-      "name": "अमानत",
-      "name_en": "Amanat",
-      "role": "सबसे अच्छा दोस्त",
-      "role_en": "The best friend",
-      "image": "img/amanat.jpg"
-    },
-    {
-      "name": "हैरी",
-      "name_en": "Harry",
-      "role": "क्लर्क",
-      "role_en": "The clerk",
-      "image": "img/harry.jpg"
-    }
   ]
 }
