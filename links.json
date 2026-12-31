@@ -51,9 +51,19 @@
       "name_en": "The Second Time",
       "line_en": "They went to get married, and learned they already were, 3 years ago",
       "case": "22"
+    },
+    {
+      "title": "नए साल से 12 मिनट पहले झूला रुका… और मैसेज आया, “12 बजे कोई गिरेगा!” | बारह बजे",
+      "url": "https://www.youtube.com/watch?v=dHxm-9NhD54",
+      "image": "img/ep23.jpg",
+      "name": "बारह बजे",
+      "line": "नए साल से 12 मिनट पहले झूला सबसे ऊपर रुका, और मैसेज आया: 12 बजे कोई गिरेगा",
+      "name_en": "Twelve O'Clock",
+      "line_en": "Twelve minutes before the New Year, the giant wheel stops at the top, and a message says someone will fall at twelve",
+      "case": "23"
     }
   ],
-  "characters": [
+  "characters_ep22": [
     {
       "name": "अभिजीत",
       "name_en": "Abhijith",
@@ -75,5 +85,6 @@
       "role_en": "The clerk",
       "image": "img/harry.jpg"
     }
-  ]
+  ],
+  "characters": []
 }
